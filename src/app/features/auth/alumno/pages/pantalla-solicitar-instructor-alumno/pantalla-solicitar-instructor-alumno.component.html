@@ -1,0 +1,128 @@
+ <header class="header">
+        <div class="container">
+            <div class="left">
+                <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" alt="Logo" />
+                
+            </div>
+            
+            
+            <div class="texto-bienvenido">¡Bienvenido Usuario!</div>
+            <button class="button-profile" (click)="goToPerfil()">
+               <i class="bi bi-house"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="inicio-container-blanco">
+        <div class="text-box-blanco">
+            <h1>¿Quieres unirte a nosotros?</h1>
+            <br>
+            <br>
+            
+        </div>
+    </div>
+
+    <div class="inicio-container-verde">
+        
+        
+        <div class="benefits-container">
+            <div class="benefit-card">
+                <h3>Comparte tu conocimiento</h3>
+                <p>Enseña lo que sabes y ayuda a otros a aprender nuevas habilidades. Crea cursos sobre temas que dominas y haz la diferencia en la vida de tus estudiantes.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>Genera ingresos</h3>
+                <p>Monetiza tu expertise creando cursos de calidad. Establece tus propios precios y obtén ingresos pasivos mientras ayudas a otros a crecer profesionalmente.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>Únete a nuestra comunidad</h3>
+                <p>Forma parte de una comunidad de instructores apasionados por la enseñanza. Comparte experiencias, mejores prácticas y crece junto a otros profesionales.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="inicio-container-verde">
+        <h2>¡Déjanos tus datos para poder contactarte!</h2>
+        
+        <div class="form-container">
+           <form [formGroup]="instructorForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+        <label for="telefono">Teléfono</label>
+        <input type="tel" id="telefono" formControlName="telefono" class="form-input">
+    </div>
+
+    <div class="form-group">
+        <label for="experiencia">Área de experiencia *</label>
+        <select id="experiencia" formControlName="experiencia" class="form-select">
+            <option value="">Selecciona una opción</option>
+            <option value="futbol">Futbol</option>
+            <option value="basketball">Basketball</option>
+            <option value="otro-deporte">Otro deporte</option>
+            <option value="psicologia">Psicología deportiva</option>
+            <option value="desarrollo-personal">Desarrollo Personal</option>
+            <option value="salud-fitness">Salud y Fitness</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="experiencia-detalle">Describe tu experiencia y qué te gustaría enseñar *</label>
+        <textarea id="experiencia-detalle" formControlName="experienciaDetalle" class="form-textarea" placeholder="Cuéntanos sobre tu experiencia profesional, habilidades y qué tipo de cursos te gustaría crear..."></textarea>
+    </div>
+
+    <div class="form-group">
+        <label for="motivacion">¿Por qué quieres ser instructor? *</label>
+        <textarea id="motivacion" formControlName="motivacion" class="form-textarea" placeholder="Comparte tu motivación para enseñar y cómo crees que puedes contribuir a nuestra comunidad..."></textarea>
+    </div>
+
+    <button type="submit" class="btn-primary">
+        Solicitar <i class="bi bi-send"></i>
+    </button>
+</form>
+        </div>
+    </div>
+    <div class="alerts-container">
+       <div *ngIf="showSuccessAlert" class="alert alert-success">
+        <span>Se a enviado su solicitud exitosamente</span>
+        <button class="alert-close" (click)="closeSuccessAlert()">×</button>
+    </div>
+</div>
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-section">
+      <div class="left">
+        <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" />
+      </div>
+      <br>
+      <p>Formando líderes a través del deporte.</p>
+    </div>
+
+    <div class="footer-section">
+      <h4>Enlaces</h4>
+      <ul>
+        <li><a routerLink="/">Inicio</a></li>
+        <li><a routerLink="/quienes-somos">¿Quiénes somos?</a></li>
+        <li><a routerLink="/cursos">Contrato</a></li>
+        <li><a routerLink="/contacto">Contacto</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4>Contacto</h4>
+      <p>Email: contactoabioprode.mx</p>
+      <p>Tel: +52 428 123 4567</p>
+      <p>Dolores Hidalgo, Guanajuato</p>
+    </div>
+
+    <div class="footer-section social">
+      <h4>Síguenos</h4>
+      <a href="#"><i class="bi bi-facebook"></i></a>
+      <a href="#"><i class="bi bi-instagram"></i></a>
+      <a href="#"><i class="bi bi-youtube"></i></a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 Biorpode. Todos los derechos reservados.
+  </div>
+</footer>
+ 

@@ -1,0 +1,248 @@
+<header class="header">
+  <div class="container">
+    <div class="left">
+      <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" />
+    </div>
+    <nav class="nav">
+      <div class="topnav">
+        <input type="text" placeholder="Buscar">
+        <i class="bi bi-search search-icon"></i>
+      </div>
+    </nav>
+    <div class="texto-bienvenido">Bienvenido {{ instructorName }}!</div>
+    <div class="button-profile" (click)="goToPerfil()">
+      <button class="btn_profile">
+        <i class="bi bi-house"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="evaluaciones-container">
+  <!-- Título principal -->
+  <div class="evaluaciones-header">
+    <h1>Evaluaciones del Curso</h1>
+    <h2>{{ courseName }}</h2>
+  </div>
+
+  <!-- Estadísticas generales -->
+  <div class="statistics-section">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">{{ statistics.totalEvaluations }}</div>
+        <div class="stat-label">Evaluaciones Recibidas</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">{{ statistics.averageRating }}/5</div>
+        <div class="stat-label">Calificación Promedio</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">{{ statistics.qualityYesPercentage }}%</div>
+        <div class="stat-label">Considera el Curso de Calidad</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">{{ filteredEvaluations.length }}</div>
+        <div class="stat-label">Evaluaciones Mostradas</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controles de filtro y ordenamiento -->
+  <div class="controls-section">
+    <div class="filters-container">
+      <h3>Filtros</h3>
+      
+      <div class="filter-group">
+        <label>Calificación:</label>
+        <div class="rating-filters">
+          <button 
+            class="filter-btn" 
+            [class.active]="selectedRatingFilter === null"
+            (click)="setRatingFilter(null)">
+            Todas
+          </button>
+          <button 
+            *ngFor="let rating of [5,4,3,2,1]" 
+            class="filter-btn rating-btn"
+            [class.active]="selectedRatingFilter === rating"
+            (click)="setRatingFilter(rating)">
+            {{ rating }}★
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label>Calidad del curso:</label>
+        <div class="quality-filters">
+          <button 
+            class="filter-btn" 
+            [class.active]="selectedQualityFilter === null"
+            (click)="setQualityFilter(null)">
+            Todas
+          </button>
+          <button 
+            class="filter-btn quality-yes" 
+            [class.active]="selectedQualityFilter === 'si'"
+            (click)="setQualityFilter('si')">
+            Sí cumple
+          </button>
+          <button 
+            class="filter-btn quality-no" 
+            [class.active]="selectedQualityFilter === 'no'"
+            (click)="setQualityFilter('no')">
+            No cumple
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label>Ordenar por:</label>
+        <div class="sort-controls">
+          <button 
+            class="filter-btn" 
+            [class.active]="sortBy === 'fecha'"
+            (click)="setSorting('fecha')">
+            Fecha 
+            <span *ngIf="sortBy === 'fecha'">{{ sortOrder === 'desc' ? '↓' : '↑' }}</span>
+          </button>
+          <button 
+            class="filter-btn" 
+            [class.active]="sortBy === 'calificacion'"
+            (click)="setSorting('calificacion')">
+            Calificación 
+            <span *ngIf="sortBy === 'calificacion'">{{ sortOrder === 'desc' ? '↓' : '↑' }}</span>
+          </button>
+          <button 
+            class="filter-btn" 
+            [class.active]="sortBy === 'estudiante'"
+            (click)="setSorting('estudiante')">
+            Estudiante 
+            <span *ngIf="sortBy === 'estudiante'">{{ sortOrder === 'desc' ? '↓' : '↑' }}</span>
+          </button>
+        </div>
+      </div>
+
+      <button class="clear-filters-btn" (click)="clearFilters()">
+        <i class="bi bi-x-circle"></i> Limpiar Filtros
+      </button>
+    </div>
+  </div>
+
+  <!-- Indicador de carga -->
+  <div *ngIf="isLoading" class="loading-container">
+    <div class="loading-spinner"></div>
+    <p>Cargando evaluaciones...</p>
+  </div>
+
+  <!-- Lista de evaluaciones -->
+  <div *ngIf="!isLoading" class="evaluaciones-list">
+    <div *ngIf="filteredEvaluations.length === 0" class="no-results">
+      <h3>No hay evaluaciones que coincidan con los filtros seleccionados</h3>
+      <p>Intenta ajustar tus filtros para ver más resultados.</p>
+    </div>
+
+    <div *ngFor="let evaluation of filteredEvaluations; let i = index" 
+         class="evaluation-card" 
+         [class.highlight]="i < 3">
+      
+      <!-- Header de la evaluación -->
+      <div class="evaluation-header">
+        <div class="student-info">
+          <h3 class="student-name">{{ evaluation.studentName }}</h3>
+          <span class="evaluation-date">{{ formatDate(evaluation.timestamp) }}</span>
+        </div>
+        <div class="evaluation-rating">
+          <div class="stars-display">
+            <span 
+              *ngFor="let filled of getStarsArray(evaluation.calificacion)" 
+              class="star" 
+              [class.filled]="filled">
+              ★
+            </span>
+          </div>
+          <span class="rating-text">{{ getRatingText(evaluation.calificacion) }}</span>
+        </div>
+      </div>
+
+      <!-- Contenido de la evaluación -->
+      <div class="evaluation-content">
+        <!-- Calidad del curso -->
+        <div class="question-section">
+          <h4>¿El curso cumple con la calidad de Bioprode?</h4>
+          <div class="quality-answer" [class.positive]="evaluation.calidadCurso === 'si'">
+            <span class="quality-icon">
+              {{ evaluation.calidadCurso === 'si' ? '✓' : '✗' }}
+            </span>
+            <span class="quality-text">
+              {{ evaluation.calidadCurso === 'si' ? 'Sí cumple' : 'No cumple' }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Aprendizaje -->
+        <div class="question-section">
+          <h4>¿Qué aprendió en este curso?</h4>
+          <div class="learning-content">
+            <p>{{ evaluation.aprendizaje }}</p>
+          </div>
+        </div>
+
+        <!-- Opinión adicional -->
+        <div class="question-section" *ngIf="evaluation.opinion">
+          <h4>Opinión del curso</h4>
+          <div class="opinion-content">
+            <p>{{ evaluation.opinion }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botones de acción adicionales -->
+  <div *ngIf="!isLoading && filteredEvaluations.length > 0" class="actions-section">
+    <button class="action-btn" (click)="exportEvaluations()">
+      <i class="bi bi-download"></i>
+      Exportar Evaluaciones
+    </button>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-section">
+      <div class="left">
+        <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" />
+      </div>
+      <br>
+      <p>Formando líderes a través del deporte.</p>
+    </div>
+
+    <div class="footer-section">
+      <h4>Enlaces</h4>
+      <ul>
+        <li><a routerLink="/">Inicio</a></li>
+        <li><a routerLink="/quienes-somos">¿Quiénes somos?</a></li>
+        <li><a routerLink="/cursos">Contrato</a></li>
+        <li><a routerLink="/contacto">Contacto</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4>Contacto</h4>
+      <p>Email: contactoabioprode.mx</p>
+      <p>Tel: +52 428 123 4567</p>
+      <p>Dolores Hidalgo, Guanajuato</p>
+    </div>
+
+    <div class="footer-section social">
+      <h4>Síguenos</h4>
+      <a href="#"><i class="bi bi-facebook"></i></a>
+      <a href="#"><i class="bi bi-instagram"></i></a>
+      <a href="#"><i class="bi bi-youtube"></i></a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 Biorpode. Todos los derechos reservados.
+  </div>
+</footer>

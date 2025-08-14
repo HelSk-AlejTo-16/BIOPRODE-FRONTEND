@@ -1,0 +1,284 @@
+<div class="register-container">
+    <div class="register-contenido">
+        <!-- Header con progreso -->
+        <div class="register-header">
+            <h1>{{ isStep1 ? '¡Empecemos!' : '¡Casi listo!' }}</h1>
+            <p class="subtitle">{{ isStep1 ? 'Configura tu cuenta' : 'Completa tu perfil' }}</p>
+
+            <!-- Barra de progreso -->
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" [style.width.%]="progressPercentage"></div>
+                </div>
+                <span class="progress-text">Paso {{ currentStep }} de {{ totalSteps }}</span>
+            </div>
+        </div>
+
+        <!-- Formulario con pasos -->
+        <form class="register-formulario" (ngSubmit)="onSubmit()" #registerForm="ngForm">
+
+            <!-- PASO 1: Email y contraseñas -->
+            <div class="form-step" [class.active]="isStep1" [class.slide-out-left]="currentStep > 1">
+                <div class="step-content">
+                    <!-- Campo Email -->
+                    <div class="input-group">
+                        <label for="email" class="input-label">Email</label>
+                        <div class="input-with-icon">
+                            <i class="mail-icon"><i class="bi bi-envelope"></i></i>
+                            <input type="email" id="email" name="email" placeholder="mail@example.com"
+                                [(ngModel)]="email" required email #emailInput="ngModel"
+                                [class.error]="emailInput.invalid && emailInput.touched">
+                        </div>
+                    </div>
+
+                    <!-- Campo Password -->
+                    <div class="input-group">
+                        <label for="password" class="input-label">Contraseña</label>
+                        <div class="input-with-icon">
+                            <i class="lock-icon"><i class="bi bi-file-lock"></i></i>
+                            <input [type]="showPassword ? 'text' : 'password'" id="password" name="password"
+                                placeholder="• • • • • • • •" [(ngModel)]="password" required minlength="8"
+                                #passwordInput="ngModel" [class.error]="passwordInput.invalid && passwordInput.touched">
+                            <button type="button" class="toggle-password" (click)="togglePasswordVisibility()">
+                                <i class="eye-icon">
+                                    <i class="{{ showPassword ? 'bi bi-eye-slash' : 'bi bi-eye' }}"></i>
+                                </i>
+                            </button>
+                        </div>
+                        <small class="password-hint">Mínimo 8 caracteres</small>
+                    </div>
+
+                    <!-- Confirmar Password -->
+                    <div class="input-group">
+                        <label for="confirmPassword" class="input-label">Confirmar contraseña</label>
+                        <div class="input-with-icon">
+                            <i class="lock-icon"><i class="bi bi-file-lock"></i></i>
+                            <input [type]="showConfirmPassword ? 'text' : 'password'" id="confirmPassword"
+                                name="confirmPassword" placeholder="Confirmar contraseña" [(ngModel)]="passwordConfirm"
+                                required minlength="8" #confirmPasswordInput="ngModel"
+                                [class.error]="confirmPasswordInput.invalid && confirmPasswordInput.touched">
+                            <button type="button" class="toggle-password" (click)="toggleConfirmPasswordVisibility()">
+                                <i class="eye-icon">
+                                    <i class="{{ showConfirmPassword ? 'bi bi-eye-slash' : 'bi bi-eye' }}"></i>
+                                </i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Botón siguiente paso 1 -->
+                    <button type="button" class="btn-next" (click)="nextStep()">
+                        Continuar
+                        <i class="arrow-icon">→</i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PASO 2: Datos personales -->
+            <div class="form-step" [class.active]="isStep2" [class.slide-in-right]="currentStep < 2">
+                <div class="step-content">
+                    <!-- Botón volver -->
+                    <button type="button" class="btn-back" (click)="previousStep()">
+                        <i class="arrow-icon">←</i>
+                        Volver
+                    </button>
+
+                    <!-- Nombres -->
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="nombreUsuario" class="input-label">Primer Nombre</label>
+                            <div class="input-with-icon">
+                                <i class="user-icon">
+                                    <i class="bi bi-person"></i></i>
+                                <input type="text" id="nombreUsuario" name="nombreUsuario" placeholder="Primer Nombre"
+                                    [(ngModel)]="nombreUsuario" required #nombreUsuarioInput="ngModel"
+                                    [class.error]="nombreUsuarioInput.invalid && nombreUsuarioInput.touched">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="nombreSegundoUsuario" class="input-label">Segundo Nombre (Opcional)</label>
+                            <div class="input-with-icon">
+                                <i class="user-icon">
+                                    <i class="bi bi-person">
+
+                                    </i></i>
+                                <input type="text" id="nombreSegundoUsuario" name="nombreSegundoUsuario"
+                                    placeholder="Segundo Nombre (Opcional)" [(ngModel)]="nombreSegundoUsuario"
+                                    #nombreSegundoUsuarioInput="ngModel">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Apellidos -->
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="apellidoPaternoUsuario" class="input-label">Apellido Paterno</label>
+                            <div class="input-with-icon">
+                                <i class="user-icon"><i class="bi bi-people-fill"></i></i>
+                                <input type="text" id="apellidoPaternoUsuario" name="apellidoPaternoUsuario"
+                                    placeholder="Apellido Paterno" [(ngModel)]="apellidoPaternoUsuario" required
+                                    #apellidoPaternoUsuarioInput="ngModel"
+                                    [class.error]="apellidoPaternoUsuarioInput.invalid && apellidoPaternoUsuarioInput.touched">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="apellidoMaternoUsuario" class="input-label">Apellido Materno (Opcional)</label>
+                            <div class="input-with-icon">
+                                <i class="user-icon"><i class="bi bi-people-fill"></i></i>
+                                <input type="text" id="apellidoMaternoUsuario" name="apellidoMaternoUsuario"
+                                    placeholder="Apellido Materno (Opcional)" [(ngModel)]="apellidoMaternoUsuario"
+                                    #apellidoMaternoUsuarioInput="ngModel">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fecha de nacimiento y Sexo -->
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="nacimientoUsuario" class="input-label">Fecha de Nacimiento</label>
+                            <div class="input-with-icon">
+                                <i class="calendar-icon"><i class="bi bi-calendar-event"></i></i>
+                                <input type="date" id="nacimientoUsuario" name="nacimientoUsuario"
+                                    [(ngModel)]="nacimientoUsuario" required #nacimientoUsuarioInput="ngModel"
+                                    [class.error]="nacimientoUsuarioInput.invalid && nacimientoUsuarioInput.touched">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="sexoUsuario" class="input-label">Sexo</label>
+                            <div class="input-with-icon">
+                                <i class="gender-icon"><i class="bi bi-gender-ambiguous"></i></i>
+                                <select id="sexoUsuario" name="sexoUsuario" [(ngModel)]="sexoUsuario" required
+                                    #sexoUsuarioInput="ngModel"
+                                    [class.error]="sexoUsuarioInput.invalid && sexoUsuarioInput.touched">
+                                    <option value="">Selecciona una opción</option>
+                                    <option value="M">Masculino</option>
+                                    <option value="F">Femenino</option>
+                                    <option value="N">No binario</option>
+                                    <option value="P">Prefiero no decirlo</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ubicación y Comunidad -->
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="ubicacionUsuario" class="input-label">Municipio</label>
+                            <div class="input-with-icon">
+                                <i class="location-icon"><i class="bi bi-geo-alt"></i></i>
+                                <select id="ubicacionUsuario" name="ubicacionUsuario" [(ngModel)]="ubicacionUsuario"
+                                    required #ubicacionUsuarioInput="ngModel"
+                                    [class.error]="ubicacionUsuarioInput.invalid && ubicacionUsuarioInput.touched">
+                                    <option value="">Selecciona tu municipio</option>
+                                    <option value="municipio1">Municipio 1</option>
+                                    <option value="municipio2">Municipio 2</option>
+                                    <!-- Aquí agregarías más opciones o las cargarías desde una API -->
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="comunidadUsuario" class="input-label">Comunidad</label>
+                            <div class="input-with-icon">
+                                <i class="community-icon"><i class="bi bi-geo-alt-fill"></i></i>
+                                <select id="comunidadUsuario" name="comunidadUsuario" [(ngModel)]="comunidadUsuario"
+                                    required #comunidadUsuarioInput="ngModel"
+                                    [class.error]="comunidadUsuarioInput.invalid && comunidadUsuarioInput.touched">
+                                    <option value="">Selecciona tu comunidad</option>
+                                    <option value="comunidad1">Comunidad 1</option>
+                                    <option value="comunidad2">Comunidad 2</option>
+                                    <!-- Aquí agregarías más opciones o las cargarías desde una API -->
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hijos -->
+                    <div class="input-group">
+                        <label for="hijosUsuario" class="input-label">¿Tienes hijos?</label>
+                        <div class="input-with-icon">
+                            <i class="children-icon"><i class="bi bi-person-raised-hand"></i></i>
+                            <select id="hijosUsuario" name="hijosUsuario" [(ngModel)]="hijosUsuario" required
+                                #hijosUsuarioInput="ngModel"
+                                [class.error]="hijosUsuarioInput.invalid && hijosUsuarioInput.touched">
+                                <option value="">Selecciona una opción</option>
+                                <option value="si">Sí</option>
+                                <option value="no">No</option>
+                                <option value="prefiero-no-decir">Prefiero no decirlo</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Términos y condiciones -->
+                    <div class="checkbox-group">
+                        <label class="checkbox-container">
+                            <input type="checkbox" [(ngModel)]="aceptarTerminos" name="aceptarTerminos" required>
+                            <span class="checkmark"></span>
+                            <span class="checkbox-text">
+                                Acepto los <a href="#" class="terms-link">términos y condiciones</a>
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Botón Submit final -->
+                    <button type="submit" class="btn-register" [disabled]="isLoading">
+                        <span *ngIf="!isLoading">¡Crear cuenta!</span>
+                        <div *ngIf="isLoading" class="loading-container">
+                            <span class="loading-spinner"></span>
+                            <span class="loading-text">Creando cuenta...</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <!-- Footer -->
+        <div class="register-footer">
+            <span class="login-text">¿Ya tienes cuenta?</span>
+            <a (click)="goToLogin()" class="link-login">Iniciar sesión</a>
+        </div>
+    </div>
+
+    <!-- Imagen de presentación -->
+    <div class="imagen-presentacion">
+        <div class="image-placeholder">
+            <!-- Contenido dinámico según el paso -->
+            <div class="welcome-icon" *ngIf="isStep1">
+                <div class="welcome-circle">
+                    <span class="welcome-emoji"><i class="bi bi-award"></i></span>
+                </div>
+                <h3 class="welcome-title">¡Comencemos!</h3>
+                <p class="welcome-subtitle">Configura tu acceso</p>
+            </div>
+
+            <div class="welcome-icon" *ngIf="isStep2">
+                <div class="welcome-circle">
+                    <span class="welcome-emoji"><i class="bi bi-hand-thumbs-up-fill"></i></span>
+                </div>
+                <h3 class="welcome-title">¡Cuéntanos de ti!</h3>
+                <p class="welcome-subtitle">Solo unos datos más</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Alertas -->
+<div class="alerts-container">
+    <div *ngIf="showWarningAlert" class="alert alert-warning">
+        <div class="alert-content">
+            <i class="alert-icon"><i class="bi bi-exclamation-triangle-fill"></i></i>
+            <span>{{ errorMessage || 'Por favor verifica los datos ingresados' }}</span>
+        </div>
+        <button class="alert-close" (click)="closeWarningAlert()">×</button>
+    </div>
+
+    <div *ngIf="showSuccessAlert" class="alert alert-success">
+        <div class="alert-content">
+            <i class="alert-icon"><i class="bi bi-check-circle-fill"></i></i>
+            <span>¡Cuenta creada exitosamente! Redirigiendo al login...</span>
+        </div>
+        <button class="alert-close" (click)="closeSuccessAlert()">×</button>
+    </div>
+</div>

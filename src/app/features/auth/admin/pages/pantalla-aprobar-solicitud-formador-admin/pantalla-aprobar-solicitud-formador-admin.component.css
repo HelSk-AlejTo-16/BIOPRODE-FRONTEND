@@ -1,0 +1,543 @@
+/* Header */
+.header {
+  background-color: #e0e0e0;
+  padding: 10px 0;
+}
+
+.header .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header .left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header .logo {
+  height: 40px;
+  width: auto;
+}
+
+.header .nav {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Searchbar */
+.topnav {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.topnav input[type="text"] {
+  width: 320px;
+  height: 42px;
+  padding: 12px 50px 12px 20px;
+  border: 2px solid #e1e5e9;
+  border-radius: 25px;
+  background-color: #ffffff;
+  font-size: 14px;
+  font-weight: 400;
+  color: #2c3e50;
+  outline: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.topnav input[type="text"]:focus {
+  border-color: #658a3d;
+  box-shadow: 0 4px 20px rgba(101, 138, 61, 0.15);
+  transform: translateY(-1px);
+}
+
+.topnav input[type="text"]::placeholder {
+  color: #94a3b8;
+  font-weight: 300;
+}
+
+.topnav i {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  color: #64748b;
+  pointer-events: none;
+  transition: color 0.3s ease;
+}
+
+.topnav:focus-within i {
+  color: #658a3d;
+}
+ .button-profile {
+        /* Apariencia */
+        background-color: #547230;
+        color: white;
+        border: none;
+        border-radius: 100px;
+
+        /* Layout */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px 20px;
+
+        /* Tipografía */
+        font-weight: bold;
+        font-size: 14px;
+
+        /* Interacción */
+        cursor: pointer;
+        outline: none;
+
+        /* Efectos visuales */
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+    }
+
+    /* Estados del botón */
+    .button-profile:hover {
+        background-color: #658a3a;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        transform: translateY(-1px);
+    }
+
+    .button-profile:active {
+        background-color: #465a29;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        transform: translateY(0);
+    }
+
+    .button-profile:focus {
+        box-shadow: 0 0 0 3px rgba(84, 114, 48, 0.3);
+    }
+
+    /* Estilo para el icono */
+    .button-profile i {
+        font-size: 16px;
+        display: inline-flex;
+        align-items: center;
+    }
+    .button-profile .btn_profile {
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    color: inherit;
+
+}
+
+
+
+
+/* Contenido principal */
+.main-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+.approval-header {
+  margin-bottom: 30px;
+}
+
+.approval-header h1 {
+  color: #1b3a05;
+  font-size: 32px;
+  margin: 0 0 20px 0;
+  font-weight: bold;
+}
+
+/* Filtros */
+.filters-container {
+  margin-bottom: 20px;
+}
+
+.filter-select {
+  padding: 10px 15px;
+  border: 2px solid #e1e5e9;
+  border-radius: 6px;
+  background-color: white;
+  font-size: 14px;
+  color: #333;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.filter-select:focus {
+  border-color: #658a3d;
+}
+
+/* Contenedor de solicitudes */
+.applications-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Tarjeta de solicitud */
+.application-card {
+  background-color: white;
+  border-radius: 10px;
+  border: 1px solid #d6d6d6;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s ease;
+}
+
+.application-card:hover {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Header de la tarjeta */
+.card-header {
+  background-color: #e1f3bc;
+  padding: 20px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #d6d6d6;
+}
+
+.card-header h3 {
+  margin: 0;
+  color: #1b3a05;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Badge de estado */
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.status-badge.status-pendiente {
+  background-color: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeaa7;
+}
+
+.status-badge.status-aprobado {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.status-badge.status-rechazado {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+/* Contenido de la tarjeta */
+.card-content {
+  padding: 30px;
+}
+
+.applicant-info {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.info-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-weight: 600;
+  color: #1b3a05;
+  min-width: 200px;
+  font-size: 14px;
+}
+
+.value {
+  color: #333;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Acciones de la tarjeta */
+.card-actions {
+  padding: 20px 30px;
+  background-color: #f8f9fa;
+  border-top: 1px solid #e9ecef;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-details {
+  background-color: #658a3d;
+  color: white;
+  border: none;
+  border-radius: 100px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-details:hover {
+  background-color: #547230;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  transform: translateY(-1px);
+}
+
+.action-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-approve,
+.btn-reject {
+  border: none;
+  border-radius: 100px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-approve {
+  background-color: #28a745;
+  color: white;
+}
+
+.btn-approve:hover:not(:disabled) {
+  background-color: #218838;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  transform: translateY(-1px);
+}
+
+.btn-reject {
+  background-color: #dc3545;
+  color: white;
+}
+
+.btn-reject:hover:not(:disabled) {
+  background-color: #c82333;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  transform: translateY(-1px);
+}
+
+.btn-approve:disabled,
+.btn-reject:disabled {
+  background-color: #6c757d;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Mensaje cuando no hay solicitudes */
+.no-applications {
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+}
+
+.no-applications p {
+  font-size: 16px;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .main-content {
+    padding: 20px 15px;
+  }
+  
+  .approval-header h1 {
+    font-size: 24px;
+  }
+  
+  .topnav input[type="text"] {
+    width: 250px;
+  }
+  
+  .card-header {
+    padding: 15px 20px;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  
+  .card-content {
+    padding: 20px;
+  }
+  
+  .info-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+  
+  .label {
+    min-width: auto;
+  }
+  
+  .card-actions {
+    padding: 15px 20px;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .action-buttons {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .btn-details {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .header .container {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .topnav input[type="text"] {
+    width: 200px;
+  }
+  
+  .approval-header h1 {
+    font-size: 20px;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .btn-approve,
+  .btn-reject {
+    width: 100%;
+  }
+}
+
+/* Footer */
+.footer {
+  background-color: #1b3a05;
+  color: white;
+  padding: 40px 20px 20px;
+  font-family: 'Lato', sans-serif;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-section {
+  flex: 1 1 200px;
+}
+
+.footer-section h4 {
+  margin-bottom: 10px;
+  color: #d0ff9a;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section ul li {
+  margin-bottom: 8px;
+}
+
+.footer-section a {
+  color: white;
+  text-decoration: none;
+}
+
+.footer-section a:hover {
+  text-decoration: underline;
+  color: #d0ff9a;
+}
+
+.footer-section.social i {
+  width: 24px;
+  margin-right: 10px;
+  filter: brightness(0) invert(1);
+  transition: transform 0.3s;
+}
+
+.footer-section.social i:hover {
+  transform: scale(1.1);
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 14px;
+  border-top: 1px solid #ffffff33;
+  padding-top: 15px;
+}
+
+.footer .logo {
+  width: 200px;
+  height: auto;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .butonera-instructor {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .button-instructor {
+    width: 100%;
+    max-width: 300px;
+  }
+  
+  .topnav input[type="text"] {
+    width: 250px;
+  }
+  
+  .header .container {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .header .nav {
+    width: 100%;
+    justify-content: center;
+  }
+}

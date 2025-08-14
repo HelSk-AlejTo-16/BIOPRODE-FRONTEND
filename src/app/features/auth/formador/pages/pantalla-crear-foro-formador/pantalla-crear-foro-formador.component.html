@@ -1,0 +1,226 @@
+<header class="header">
+    <div class="container">
+        <div class="left">
+            <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" />
+        </div>
+        <div class="texto-bienvenido">Bienvenido Usuario</div>
+        <div class="butonera-instructor">
+            <div class="button-instructor">
+                Crear Curso <button (click)="goToCreate()" class="btn_instructor"><i
+                        class="bi bi-plus-circle"></i></button>
+            </div>
+            <div class="button-instructor">
+                Ver Estudiantes <button (click)="goToStudents()" class="btn_instructor"><i
+                        class="bi bi-person-arms-up"></i></button>
+            </div>
+            <div class="button-instructor">
+                 <button (click)="goToInicio()" class="btn_instructor">Menú principal<i
+                        class="bi bi-house-fill"></i></button>
+            </div>
+        </div>
+        <div class="button-profile">
+            Perfil<button (click)="goToProfile()" class="btn_profile"><i class="bi bi-people-fill"></i></button>
+        </div>
+    </div>
+</header>
+
+<div class="main-content">
+  <div class="form-header">
+    <h2>Crear Nuevo Foro</h2>
+    <p>Comparte conocimientos y fomenta el debate con tu comunidad estudiantil</p>
+  </div>
+
+  <form [formGroup]="forumForm" (ngSubmit)="onSubmit()" class="form-container">
+    <!-- Campo Título -->
+    <div class="form-group">
+      <label class="form-label">
+        <i class="bi bi-pencil-square"></i> Título del Foro
+      </label>
+      <input 
+        type="text" 
+        class="form-input"
+        [class.error]="titleControl?.invalid && titleControl?.touched"
+        formControlName="title"
+        placeholder="Ingresa un título atractivo para tu foro..."
+        maxlength="100"
+      />
+      <div 
+        *ngIf="titleControl?.invalid && titleControl?.touched" 
+        class="error-message"
+      >
+        <small *ngIf="titleControl?.hasError('required')">
+          El título es obligatorio
+        </small>
+        <small *ngIf="titleControl?.hasError('minlength')">
+          El título debe tener al menos 5 caracteres
+        </small>
+        <small *ngIf="titleControl?.hasError('maxlength')">
+          El título no puede exceder 100 caracteres
+        </small>
+      </div>
+      <div class="character-counter">
+        {{ titleControl?.value?.length || 0 }}/100
+      </div>
+    </div>
+
+    <!-- Campo Descripción con Editor Rico -->
+    <div class="form-group">
+      <label class="form-label">
+        <i class="bi bi-file-text"></i> Descripción
+      </label>
+      <div class="rich-editor-container">
+        <!-- Toolbar del Editor -->
+        <div class="editor-toolbar">
+          <button 
+            type="button"
+            class="editor-btn" 
+            (click)="formatText('bold')" 
+            title="Negrita (Ctrl+B)"
+          >
+            <i class="bi bi-type-bold"></i>
+          </button>
+          <button 
+            type="button"
+            class="editor-btn" 
+            (click)="formatText('italic')" 
+            title="Cursiva (Ctrl+I)"
+          >
+            <i class="bi bi-type-italic"></i>
+          </button>
+          <button 
+            type="button"
+            class="editor-btn" 
+            (click)="formatText('underline')" 
+            title="Subrayado (Ctrl+U)"
+          >
+            <i class="bi bi-type-underline"></i>
+          </button>
+          
+          <div class="toolbar-divider"></div>
+          
+          <!-- Selector de Fuente - CORREGIDO -->
+          <select 
+            class="font-selector" 
+            [value]="editorConfig.fontFamily"
+            (change)="changeFontFamily(getFontFamilyFromEvent($event))"
+          >
+            <option *ngFor="let font of fontFamilies" [value]="font.value">
+              {{ font.label }}
+            </option>
+          </select>
+          
+          <!-- Selector de Tamaño - CORREGIDO -->
+          <select 
+            class="font-selector" 
+            [value]="editorConfig.fontSize"
+            (change)="changeFontSize(getFontSizeFromEvent($event))"
+          >
+            <option *ngFor="let size of fontSizes" [value]="size.value">
+              {{ size.label }}
+            </option>
+          </select>
+          
+          <div class="toolbar-divider"></div>
+          
+          <button 
+            type="button"
+            class="editor-btn" 
+            (click)="formatText('insertUnorderedList')" 
+            title="Lista con viñetas"
+          >
+            <i class="bi bi-list-ul"></i>
+          </button>
+          <button 
+            type="button"
+            class="editor-btn" 
+            (click)="formatText('insertOrderedList')" 
+            title="Lista numerada"
+          >
+            <i class="bi bi-list-ol"></i>
+          </button>
+          <button 
+            type="button"
+            class="editor-btn" 
+            (click)="insertImage()" 
+            title="Insertar imagen"
+          >
+            <i class="bi bi-image"></i>
+          </button>
+          
+          <div class="toolbar-divider"></div>
+          
+          <button 
+            type="button"
+            class="editor-btn" 
+            (click)="togglePreview()" 
+            title="Vista previa"
+            [class.active]="showPreview"
+          >
+            <i class="bi bi-eye"></i>
+          </button>
+        </div>
+        
+        <!-- Editor de Contenido -->
+        <div 
+          #editor
+          class="editor-content"
+          [class.hidden]="showPreview"
+          contenteditable="true"
+          [style.font-family]="editorConfig.fontFamily"
+          [style.font-size]="editorConfig.fontSize"
+          [attr.data-placeholder]="'Escribe aquí la descripción de tu foro...'"
+        ></div>
+        
+        <!-- Vista Previa -->
+        <div 
+          *ngIf="showPreview" 
+          class="preview-content"
+          [innerHTML]="descriptionControl?.value || 'Sin contenido'"
+        ></div>
+      </div>
+      
+      <!-- Mensaje de Error -->
+      <div 
+        *ngIf="descriptionControl?.invalid && descriptionControl?.touched" 
+        class="error-message"
+      >
+        <small *ngIf="descriptionControl?.hasError('required')">
+          La descripción es obligatoria
+        </small>
+        <small *ngIf="descriptionControl?.hasError('minlength')">
+          La descripción debe tener al menos 10 caracteres
+        </small>
+      </div>
+    </div>
+
+    <!-- Botones de Acción -->
+    <div class="action-buttons">
+      <button 
+        type="button" 
+        class="btn-secondary" 
+        (click)="cancelForm()"
+        [disabled]="isLoading"
+      >
+        <i class="bi bi-x-circle"></i> Cancelar
+      </button>
+      
+      <button 
+        type="submit" 
+        class="btn-primary"
+        [disabled]="!isFormValid || isLoading"
+      >
+        <i *ngIf="!isLoading" class="bi bi-check-circle"></i>
+        <i *ngIf="isLoading" class="bi bi-hourglass-split spinner"></i>
+        {{ isLoading ? 'Creando...' : 'Crear Foro' }}
+      </button>
+    </div>
+  </form>
+</div>
+
+<!-- Loading Overlay -->
+<div *ngIf="isLoading" class="loading-overlay">
+  <div class="loading-spinner">
+    <i class="bi bi-hourglass-split spinner"></i>
+    <p>Creando tu foro...</p>
+  </div>
+</div>

@@ -1,0 +1,183 @@
+<header class="header">
+    <div class="container">
+        <div class="left">
+            <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" />
+        </div>
+        <div class="texto-bienvenido">Bienvenido Usuario</div>
+        <div class="butonera-instructor">
+            <div class="button-instructor">
+                Ver Foros <button (click)="goToProfile()" class="btn_instructor"><i
+                        class="bi bi-plus-circle"></i></button>
+            </div>
+            <div class="button-instructor">
+                Ver Estudiantes <button (click)="goToProfile()" class="btn_instructor"><i
+                        class="bi bi-person-arms-up"></i></button>
+            </div>
+            <div class="button-instructor">
+                Menú principal <button (click)="goToInicio()" class="btn_instructor"><i
+                        class="bi bi-house-fill"></i></button>
+            </div>
+        </div>
+        <div class="button-profile">
+            Perfil<button (click)="goToProfile()" class="btn_profile"><i class="bi bi-people-fill"></i></button>
+        </div>
+    </div>
+</header>
+
+<div class="curso-container">
+   
+    <div class="curso-content">
+        <!-- Título dinámico según el modo -->
+        <div class="titulo-seccion">
+            <h2>{{esModoEdicion ? 'Editar Curso' : 'Crear Curso'}}</h2>
+            <div class="curso-info" *ngIf="esModoEdicion">
+                <span class="curso-nombre">{{curso.nombre}}</span>
+                <span class="curso-id">ID: {{curso.id}}</span>
+            </div>
+        </div>
+
+        <!-- Evaluación -->
+        <div class="examen-section">
+            <h3>Evaluación</h3>
+
+            <div class="pregunta-card" *ngFor="let pregunta of curso.Evaluacion; let i = index">
+                <div class="pregunta-header">
+                    <h4>Pregunta {{i + 1}}:</h4>
+                    <button class="btn-remove-pregunta" (click)="removePregunta(i)"
+                        *ngIf="curso.Evaluacion.length > 1">
+                        <i class="bi bi-x-circle"></i>
+                    </button>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" class="form-control" placeholder="Pregunta:" [(ngModel)]="pregunta.textoE">
+                </div>
+
+                <div class="form-group">
+                    <label>Respuestas:</label>
+                    <div class="respuestas-container">
+                        <div class="respuesta-item" *ngFor="let respuesta of pregunta.respuestasE; let j = index">
+                            <input type="text" class="form-control respuesta-input"
+                                [placeholder]="'Respuesta ' + (j + 1)" [(ngModel)]="respuesta.textoE">
+                            <div class="checkbox-container">
+                                <input type="checkbox" [id]="'correcta_' + i + '_' + j" [(ngModel)]="respuesta.correctaE"
+                                    (change)="onRespuestaCorrectaChange(i, j)">
+                                <label [for]="'correcta_' + i + '_' + j">¿Cuál es la correcta?</label>
+                            </div>
+                            <button class="btn-remove-respuesta" (click)="removeRespuesta(i, j)"
+                                *ngIf="pregunta.respuestasE.length > 2">
+                                <i class="bi bi-x-circle"></i>
+                            </button>
+                        </div>
+                        <button class="btn-add-respuesta" (click)="addRespuesta(i)">
+                            <i class="bi bi-plus-circle"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-add-pregunta" (click)="addPregunta()">
+                <i class="bi bi-plus-circle"></i> Agregar Pregunta
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="curso-content">
+    <div class="examen-section">
+        <h3>Autoevaluación</h3>
+
+        <div class="pregunta-card" *ngFor="let preguntaAE of curso.AutoEvaluacion; let i = index">
+            <div class="pregunta-header">
+                <h4>Pregunta {{i + 1}}:</h4>
+                <button class="btn-remove-pregunta" (click)="removePreguntaAuto(i)"
+                    *ngIf="curso.AutoEvaluacion.length > 1">
+                    <i class="bi bi-x-circle"></i>
+                </button>
+            </div>
+
+            <div class="form-group">
+                <input type="text" class="form-control" placeholder="Pregunta:" [(ngModel)]="preguntaAE.textoAE">
+            </div>
+
+            <div class="form-group">
+                <label>Respuestas:</label>
+                <div class="respuestas-container">
+                    <div class="respuesta-item" *ngFor="let respuestaAE of preguntaAE.respuestasAE; let j = index">
+                        <input type="text" class="form-control respuesta-input"
+                            [placeholder]="'Respuesta ' + (j + 1)" [(ngModel)]="respuestaAE.textoAE">
+                        <div class="checkbox-container">
+                            <input type="checkbox" [id]="'correcta_ae_' + i + '_' + j" [(ngModel)]="respuestaAE.correctaAE"
+                                (change)="onRespuestaCorrectaChangeAuto(i, j)">
+                            <label [for]="'correcta_ae_' + i + '_' + j">¿Cuál es la correcta?</label>
+                        </div>
+                        <button class="btn-remove-respuesta" (click)="removeRespuestaAuto(i, j)"
+                            *ngIf="preguntaAE.respuestasAE.length > 2">
+                            <i class="bi bi-x-circle"></i>
+                        </button>
+                    </div>
+                    <button class="btn-add-respuesta" (click)="addRespuestaAuto(i)">
+                        <i class="bi bi-plus-circle"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn-add-pregunta" (click)="addPreguntaAuto()">
+            <i class="bi bi-plus-circle"></i> Agregar Pregunta
+        </button>
+    </div>
+    
+    <div class="curso-actions">
+        <!-- Botones dinámicos según el modo -->
+        <button class="btn-cancelar" (click)="cancelarEdicion()" *ngIf="esModoEdicion">
+            Cancelar <i class="bi bi-x-circle"></i>
+        </button>
+        <button class="btn-siguiente" (click)="guardarCurso()">
+            {{esModoEdicion ? 'Actualizar Curso' : 'Siguiente'}} 
+            <i class="bi bi-check-circle" *ngIf="esModoEdicion"></i>
+            <i class="bi bi-arrow-right" *ngIf="!esModoEdicion"></i>
+        </button>
+    </div>
+</div>
+
+<br>
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-section">
+            <div class="left">
+                <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" />
+            </div>
+            <br>
+            <p>Formando líderes a través del deporte.</p>
+        </div>
+
+        <div class="footer-section">
+            <h4>Enlaces</h4>
+            <ul>
+                <li><a href="/">Inicio</a></li>
+                <li><a href="/quienes-somos">¿Quiénes somos?</a></li>
+                <li><a href="/cursos">Contrato</a></li>
+                <li><a href="/contacto">Contacto</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h4>Contacto</h4>
+            <p>Email: contactoabioprode.mx</p>
+            <p>Tel: +52 428 123 4567</p>
+            <p>Dolores Hidalgo, Guanajuato</p>
+        </div>
+
+        <div class="footer-section social">
+            <h4>Síguenos</h4>
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-youtube"></i></a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2025 Biorpode. Todos los derechos reservados.
+    </div>
+</footer>

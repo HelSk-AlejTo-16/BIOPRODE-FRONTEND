@@ -1,0 +1,110 @@
+<!-- foro-detalle.component.html -->
+<header class="header">
+    <div class="container">
+        <div class="left">
+            <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" />
+        </div>
+        <div class="texto-bienvenido">Bienvenido Usuario</div>
+        <div class="butonera-instructor">
+            <div class="button-instructor">
+                Crear Curso <button (click)="goToProfile()" class="btn_instructor"><i
+                        class="bi bi-plus-circle"></i></button>
+            </div>
+            <div class="button-instructor">
+                Ver Estudiantes <button (click)="goToProfile()" class="btn_instructor"><i
+                        class="bi bi-person-arms-up"></i></button>
+            </div>
+            <div class="button-instructor">
+                Menú principal <button (click)="goToInicio()" class="btn_instructor"><i
+                        class="bi bi-house-fill"></i></button>
+            </div>
+        </div>
+        <div class="button-profile">
+            Perfil<button (click)="goToProfile()" class="btn_profile"><i class="bi bi-people-fill"></i></button>
+        </div>
+    </div>
+</header>
+
+<div class="inicio-container-blanco">
+    <div class="text-box-blanco">
+        <div class="breadcrumb">
+            <a (click)="volverAForos()" class="breadcrumb-link">← Volver a Foros</a>
+        </div>
+        <h2>{{foro?.titulo}}</h2>
+        <br>
+    </div>
+</div>
+
+<div class="inicio-container-verde" *ngIf="foro">
+    <div class="inicio-container-blanco">
+        <!-- Contenido principal del foro -->
+        <div class="foro-detalle-container">
+            
+            <!-- Información del tema principal -->
+            <div class="tema-principal">
+                <div class="tema-header">
+                    <h3>{{foro.titulo}}</h3>
+                    <div class="tema-meta">
+                        <span class="autor">Por: {{foro.autor}}</span>
+                        <span class="fecha">{{foro.fecha}}</span>
+                    </div>
+                </div>
+                <div class="tema-contenido">
+                    <p class="descripcion">{{foro.descripcion}}</p>
+                    <p class="contenido-completo">{{foro.contenido}}</p>
+                </div>
+            </div>
+
+            <!-- Separador -->
+            <div class="separador"></div>
+
+            <!-- Sección de respuestas -->
+            <div class="respuestas-section">
+                <h4>Respuestas ({{foro.respuestas?.length || 0}})</h4>
+                
+                <!-- Lista de respuestas -->
+                <div class="respuestas-lista" *ngIf="foro.respuestas && foro.respuestas.length > 0">
+                    <div class="respuesta-item" *ngFor="let respuesta of foro.respuestas">
+                        <div class="respuesta-header">
+                            <span class="respuesta-autor">{{respuesta.autor}}</span>
+                            <span class="respuesta-fecha">{{respuesta.fecha}}</span>
+                        </div>
+                        <div class="respuesta-contenido">
+                            <p>{{respuesta.mensaje}}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mensaje cuando no hay respuestas -->
+                <div class="no-respuestas" *ngIf="!foro.respuestas || foro.respuestas.length === 0">
+                    <p>Aún no hay respuestas para este tema. ¡Sé el primero en participar!</p>
+                </div>
+
+                <!-- Formulario para agregar respuesta -->
+                <div class="agregar-respuesta">
+                    <h5>Agregar respuesta</h5>
+                    <textarea 
+                        class="respuesta-textarea" 
+                        placeholder="Escribe tu respuesta aquí..."
+                        rows="4">
+                    </textarea>
+                    <button class="btn-agregar-respuesta" (click)="agregarRespuesta()">
+                        Publicar respuesta
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Mensaje de error si no se encuentra el foro -->
+<div class="inicio-container-blanco" *ngIf="!foro">
+    <div class="text-box-blanco">
+        <h2>Foro no encontrado</h2>
+        <p>El foro que buscas no existe o ha sido eliminado.</p>
+        <button class="btn-volver" (click)="volverAForos()">Volver a Foros</button>
+        <br>
+        <br>
+
+    </div>
+</div>

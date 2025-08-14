@@ -1,0 +1,161 @@
+<header class="header">
+    <div class="container">
+        <div class="left">
+            <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" />
+
+
+        </div>
+
+        <!--Navegación-->
+        <nav class="nav">
+            <div class="topnav">
+                <i class="bi bi-search"></i> <input type="text" placeholder="Buscar">
+            </div>
+
+        </nav>
+        <div class="texto-bienvenido">Bienvenido Usuario</div>
+
+        <div class="button-profile"(click)="goToProfile()">
+
+            Regresar<button  class="btn_profile"><i class="bi bi-arrow-left"></i></button>
+
+
+        </div>
+
+    </div>
+
+</header>
+
+
+  <!-- Contenido principal -->
+  <div class="main-content">
+    <div class="approval-header">
+      <h1>Aprobar solicitud de inscripción</h1>
+      
+      <!-- Filtros -->
+      <div class="filters-container">
+        <select [(ngModel)]="filterStatus" (change)="onFilterChange()" class="filter-select">
+          <option value="todos">Todas las solicitudes</option>
+          <option value="pendiente">Pendientes</option>
+          <option value="aprobado">Aprobadas</option>
+          <option value="rechazado">Rechazadas</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Lista de solicitudes -->
+    <div class="applications-container">
+      <div *ngFor="let application of filteredApplications" class="application-card">
+        <div class="card-header">
+          <h3>Este Usuario quiere ser instructor:</h3>
+          <div class="status-badge" [ngClass]="'status-' + application.status">
+            {{ application.status | titlecase }}
+          </div>
+        </div>
+        
+        <div class="card-content">
+          <div class="applicant-info">
+            <div class="info-row">
+              <span class="label">Nombre del solicitante:</span>
+              <span class="value">{{ application.nombre }}</span>
+            </div>
+            
+            <div class="info-row">
+              <span class="label">Correo:</span>
+              <span class="value">{{ application.correo }}</span>
+            </div>
+            
+            <div class="info-row">
+              <span class="label">Teléfono:</span>
+              <span class="value">{{ application.telefono }}</span>
+            </div>
+            
+            <div class="info-row">
+              <span class="label">Estado:</span>
+              <span class="value">{{ application.estado }}</span>
+            </div>
+            
+            <div class="info-section">
+              <span class="label">Área de experiencia:</span>
+              <p class="value">{{ application.areaExperiencia }}</p>
+            </div>
+            
+            <div class="info-section">
+              <span class="label">Descripción de enseñanza:</span>
+              <p class="value">{{ application.descripcionEnsenanza }}</p>
+            </div>
+            
+            <div class="info-section">
+              <span class="label">¿Por qué quiere ser instructor?</span>
+              <p class="value">{{ application.motivacion }}</p>
+            </div>
+            
+            <div class="info-row">
+              <span class="label">Fecha de solicitud:</span>
+              <span class="value">{{ formatDate(application.fechaSolicitud) }}</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card-actions">
+          
+          
+          <div class="action-buttons">
+            <button class="btn-approve" 
+                    (click)="approveApplication(application.id)"
+                    [disabled]="application.status !== 'pendiente'">
+              Aprobar <i class="bi bi-check-circle-fill"></i>
+            </button>
+            
+            <button class="btn-reject" 
+                    (click)="rejectApplication(application.id)"
+                    [disabled]="application.status !== 'pendiente'">
+              Desaprobar <i class="bi bi-ban"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Mensaje cuando no hay solicitudes -->
+      <div *ngIf="filteredApplications.length === 0" class="no-applications">
+        <p>No se encontraron solicitudes que coincidan con los filtros aplicados.</p>
+      </div>
+    </div>
+  </div>
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-section">
+      <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" alt="Logo" />
+      <br><br>
+      <p>Formando líderes a través del deporte.</p>
+    </div>
+    
+    <div class="footer-section">
+      <h4>Enlaces</h4>
+      <ul>
+        <li><a routerLink="/">Inicio</a></li>
+        <li><a routerLink="/quienes-somos">¿Quiénes somos?</a></li>
+        <li><a routerLink="/cursos">Contrato</a></li>
+        <li><a routerLink="/contacto">Contacto</a></li>
+      </ul>
+    </div>
+    
+    <div class="footer-section">
+      <h4>Contacto</h4>
+      <p>Email: contactobioprode.mx</p>
+      <p>Tel: +52 428 123 4567</p>
+      <p>Dolores Hidalgo, Guanajuato</p>
+    </div>
+    
+    <div class="footer-section social">
+      <h4>Síguenos</h4>
+      <a href="#" target="_blank"><i class="bi bi-facebook"></i></a>
+      <a href="#" target="_blank"><i class="bi bi-instagram"></i></a>
+      <a href="#" target="_blank"><i class="bi bi-youtube"></i></a>
+    </div>
+  </div>
+  
+  <div class="footer-bottom">
+    © 2025 Bioprode. Todos los derechos reservados.
+  </div>
+</footer>

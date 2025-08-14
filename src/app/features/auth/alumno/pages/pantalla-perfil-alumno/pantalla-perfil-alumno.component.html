@@ -1,0 +1,304 @@
+
+<header class="header">
+    <div class="container">
+        <div class="left">
+            <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" />
+        </div>
+        <!--Navegación-->
+        
+        <div class="texto-bienvenido">Bienvenido Usuario!</div>
+        <div class="button-profile" (click)="goToProfile()">
+            <button  class="btn_profile">
+                <i class="bi bi-house"></i>
+            </button>
+        </div>
+    </div>
+</header>
+
+<div class="profile-container">
+    <!-- Título Mi Perfil -->
+    <div class="profile-title">
+        <h2>Mi Perfil</h2>
+    </div>
+
+    <!-- Contenedor principal del perfil -->
+    <div class="profile-content" *ngIf="userProfile">
+        <!-- Card de información personal -->
+        <div class="profile-card">
+            <!-- Avatar -->
+            <div class="avatar-section">
+                <div class="avatar-circle">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+                <button class="edit-avatar-btn">
+                    <i class="bi bi-pencil-fill"></i>
+                </button>
+            </div>
+
+            <!-- Formulario de datos -->
+            <div class="profile-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nombre(s)</label>
+                        <input 
+                            type="text" 
+                            [ngModel]="userProfile.firstName" 
+                            (ngModelChange)="userProfile.firstName = $event"
+                            class="form-control"
+                            [readonly]="!editableFields['firstName']">
+                        <button 
+                            *ngIf="!editableFields['firstName']" 
+                            class="edit-btn" 
+                            (click)="toggleEdit('firstName')">
+                            <i class="bi bi-pencil-fill"></i>
+                        </button>
+                        <button 
+                            *ngIf="editableFields['firstName']" 
+                            class="save-btn" 
+                            (click)="saveField('firstName')">
+                            <i class="bi bi-check-lg"></i>
+                        </button>
+                    </div>
+                    <div class="form-group">
+                        <label>Apellidos</label>
+                        <input 
+                            type="text" 
+                            [ngModel]="userProfile.lastName" 
+                            (ngModelChange)="userProfile.lastName = $event"
+                            class="form-control"
+                            [readonly]="!editableFields['lastName']">
+                        <button 
+                            *ngIf="!editableFields['lastName']" 
+                            class="edit-btn" 
+                            (click)="toggleEdit('lastName')">
+                            <i class="bi bi-pencil-fill"></i>
+                        </button>
+                        <button 
+                            *ngIf="editableFields['lastName']" 
+                            class="save-btn" 
+                            (click)="saveField('lastName')">
+                            <i class="bi bi-check-lg"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Apellido materno</label>
+                        <input 
+                            type="text" 
+                            [ngModel]="userProfile.surname" 
+                            (ngModelChange)="userProfile.surname = $event"
+                            class="form-control"
+                            [readonly]="!editableFields['surname']">
+                        <button 
+                            *ngIf="!editableFields['surname']" 
+                            class="edit-btn" 
+                            (click)="toggleEdit('surname')">
+                            <i class="bi bi-pencil-fill"></i>
+                        </button>
+                        <button 
+                            *ngIf="editableFields['surname']" 
+                            class="save-btn" 
+                            (click)="saveField('surname')">
+                            <i class="bi bi-check-lg"></i>
+                        </button>
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono</label>
+                        <div class="phone-input-group">
+                            <select class="form-control country-code" [disabled]="!editableFields['phone']">
+                                <option value="+52">+52</option>
+                            </select>
+                            <input 
+                                type="tel" 
+                                [ngModel]="userProfile.phone" 
+                                (ngModelChange)="userProfile.phone = $event"
+                                class="form-control phone-number"
+                                [readonly]="!editableFields['phone']"
+                                placeholder="Número de teléfono">
+                        </div>
+                        <button 
+                            *ngIf="!editableFields['phone']" 
+                            class="edit-btn" 
+                            (click)="toggleEdit('phone')">
+                            <i class="bi bi-pencil-fill"></i>
+                        </button>
+                        <button 
+                            *ngIf="editableFields['phone']" 
+                            class="save-btn" 
+                            (click)="saveField('phone')">
+                            <i class="bi bi-check-lg"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Día de nacimiento</label>
+                        <select 
+                            class="form-control" 
+                            [ngModel]="userProfile.birthDay"
+                            (ngModelChange)="userProfile.birthDay = $event"
+                            [disabled]="!editableFields['birthDate']">
+                            <option value="">Día</option>
+                            <option *ngFor="let day of days" [value]="day">{{day}}</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Mes</label>
+                        <select 
+                            class="form-control" 
+                            [ngModel]="userProfile.birthMonth"
+                            (ngModelChange)="userProfile.birthMonth = $event"
+                            [disabled]="!editableFields['birthDate']">
+                            <option value="">Mes</option>
+                            <option *ngFor="let month of months" [value]="month.value">{{month.name}}</option>
+                        </select>
+                        <button 
+                            *ngIf="!editableFields['birthDate']" 
+                            class="edit-btn" 
+                            (click)="toggleEdit('birthDate')">
+                            <i class="bi bi-pencil-fill"></i>
+                        </button>
+                        <button 
+                            *ngIf="editableFields['birthDate']" 
+                            class="save-btn" 
+                            (click)="saveField('birthDate')">
+                            <i class="bi bi-check-lg"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>En dónde vive</label>
+                        <select 
+                            class="form-control" 
+                            [ngModel]="userProfile.state"
+                            (ngModelChange)="userProfile.state = $event; onStateChange()"
+                            [disabled]="!editableFields['location']">
+                            <option value="">Estado</option>
+                            <option *ngFor="let state of states" [value]="state">{{state}}</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>&nbsp;</label>
+                        <select 
+                            class="form-control" 
+                            [ngModel]="userProfile.city"
+                            (ngModelChange)="userProfile.city = $event"
+                            [disabled]="!editableFields['location']">
+                            <option value="">Ciudad</option>
+                            <option *ngFor="let city of cities" [value]="city">{{city}}</option>
+                        </select>
+                        <button 
+                            *ngIf="!editableFields['location']" 
+                            class="edit-btn" 
+                            (click)="toggleEdit('location')">
+                            <i class="bi bi-pencil-fill"></i>
+                        </button>
+                        <button 
+                            *ngIf="editableFields['location']" 
+                            class="save-btn" 
+                            (click)="saveField('location')">
+                            <i class="bi bi-check-lg"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Secciones inferiores -->
+        <div class="bottom-sections">
+            <!-- Mis reconocimientos -->
+            <div class="section-card">
+                <h3>Mis reconocimientos:</h3>
+                <div class="recognition-item">
+                    <span>Curso X</span>
+                    <button class="download-btn" (click)="onDownloadCertificate('Curso X')">
+                        Descargar <i class="bi bi-download"></i>
+                    </button>
+                </div>
+                <div class="recognition-item">
+                    <span>Curso Y</span>
+                    <button class="download-btn" (click)="onDownloadCertificate('Curso Y')">
+                        Descargar <i class="bi bi-download"></i>
+                    </button>
+                </div>
+                <div class="recognition-item">
+                    <span>Curso Z</span>
+                    <button class="download-btn" (click)="onDownloadCertificate('Curso Z')">
+                        Descargar <i class="bi bi-download"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mis Insignias -->
+            <div class="section-card">
+                <h3>Mis Insignias:</h3>
+                <div class="badges-container">
+                    <div class="badge-item" *ngFor="let badge of userBadges; trackBy: trackByBadgeId">
+                        <div class="badge-icon" [style.color]="badge.color">
+                            <i class="bi bi-award-fill"></i>
+                        </div>
+                        <span class="badge-name">{{badge.name}}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mis Cursos (corregido el typo) -->
+        <div class="courses-section">
+            <h3>Mis Cursos</h3>
+            <div class="courses-container">
+                <!-- Aquí irían los cursos del usuario -->
+                <p class="no-courses">No tienes cursos asignados actualmente.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading state -->
+    <div *ngIf="!userProfile" class="loading-container">
+        <p>Cargando perfil...</p>
+    </div>
+</div>
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-section">
+      <div class="left">
+        <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" />
+      </div>
+      <br>
+      <p>Formando líderes a través del deporte.</p>
+    </div>
+
+    <div class="footer-section">
+      <h4>Enlaces</h4>
+      <ul>
+        <li><a routerLink="/">Inicio</a></li>
+        <li><a routerLink="/quienes-somos">¿Quiénes somos?</a></li>
+        <li><a routerLink="/cursos">Contrato</a></li>
+        <li><a routerLink="/contacto">Contacto</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4>Contacto</h4>
+      <p>Email: contactoabioprode.mx</p>
+      <p>Tel: +52 428 123 4567</p>
+      <p>Dolores Hidalgo, Guanajuato</p>
+    </div>
+
+    <div class="footer-section social">
+      <h4>Síguenos</h4>
+      <a href="#"><i class="bi bi-facebook"></i></a>
+      <a href="#"><i class="bi bi-instagram"></i></a>
+      <a href="#"><i class="bi bi-youtube"></i></a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 Biorpode. Todos los derechos reservados.
+  </div>
+</footer>

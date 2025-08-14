@@ -1,0 +1,76 @@
+<!-- admin-dashboard.component.html -->
+<header class="header">
+  <div class="container">
+    <div class="left">
+      <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" alt="Logo" />
+    </div>
+    <!-- Navegación -->
+    <nav class="nav">
+            <div class="topnav">
+                <i class="bi bi-search"></i> <input type="text" placeholder="Buscar">
+            </div>
+
+        </nav>
+  </div>
+</header>
+
+<div class="inicio-container-blanco">
+  <h2>Bienvenido administrador</h2>
+</div>
+
+<div class="inicio-container-verde">
+  <div class="butonera-instructor">
+    <button class="button-instructor" (click)="goToProfile()">
+      <i class="bi bi-plus-circle"></i>
+      Gestionar Usuario
+    </button>
+    
+    <button class="button-instructor" (click)="goToProfile()">
+      <i class="bi bi-person-arms-up"></i>
+      Aprobar Cursos
+    </button>
+    
+    <button class="button-instructor" (click)="goToProfile()">
+      <i class="bi bi-chat-dots-fill"></i>
+      Aprobar Solicitudes
+    </button>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-section">
+      <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" alt="Logo" />
+      <br><br>
+      <p>Formando líderes a través del deporte.</p>
+    </div>
+    
+    <div class="footer-section">
+      <h4>Enlaces</h4>
+      <ul>
+        <li><a routerLink="/">Inicio</a></li>
+        <li><a routerLink="/quienes-somos">¿Quiénes somos?</a></li>
+        <li><a routerLink="/cursos">Contrato</a></li>
+        <li><a routerLink="/contacto">Contacto</a></li>
+      </ul>
+    </div>
+    
+    <div class="footer-section">
+      <h4>Contacto</h4>
+      <p>Email: contactobioprode.mx</p>
+      <p>Tel: +52 428 123 4567</p>
+      <p>Dolores Hidalgo, Guanajuato</p>
+    </div>
+    
+    <div class="footer-section social">
+      <h4>Síguenos</h4>
+      <a href="#" target="_blank"><i class="bi bi-facebook"></i></a>
+      <a href="#" target="_blank"><i class="bi bi-instagram"></i></a>
+      <a href="#" target="_blank"><i class="bi bi-youtube"></i></a>
+    </div>
+  </div>
+  
+  <div class="footer-bottom">
+    © 2025 Bioprode. Todos los derechos reservados.
+  </div>
+</footer>

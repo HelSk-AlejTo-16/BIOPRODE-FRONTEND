@@ -1,0 +1,128 @@
+<header class="header">
+    <div class="container">
+        <div class="left">
+            <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" alt="Logo Bioprode" />
+        </div>
+
+       
+
+        <div class="texto-bienvenido">Bienvenido Usuario</div>
+        
+        <div class="button-profile">
+            <button class="btn-back" (click)="volverInicio()">
+                <i class="bi bi-arrow-left"></i> Volver
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Contenido Principal -->
+<div class="examen-container">
+    <!-- Header del Examen -->
+    <div class="examen-header">
+        <h1 class="examen-titulo">Examen Diagnóstico</h1>
+        <p class="examen-descripcion">
+            Responde las siguientes preguntas para evaluar tu nivel de conocimiento. 
+            Selecciona la respuesta que consideres correcta para cada pregunta.
+        </p>
+    </div>
+
+    <!-- Indicador de Progreso -->
+    <div class="progreso-container">
+        <div class="progreso-texto">
+            Progreso: {{progreso.respondidas}} / {{progreso.total}}
+        </div>
+        <div class="progreso-barra">
+            <div class="progreso-fill" [style.width.%]="progreso.porcentaje"></div>
+        </div>
+    </div>
+
+    <!-- Contenedor de Preguntas -->
+    <div id="preguntas-container">
+        <div *ngFor="let pregunta of examenDiagnostico; let i = index" class="pregunta-card">
+            <h3 class="pregunta-titulo">Pregunta {{getNumeroPregunta(i)}}</h3>
+            <p class="pregunta-texto">{{pregunta.texto}}</p>
+            
+            <div class="respuestas-container">
+                <div *ngFor="let respuesta of pregunta.respuestas; let j = index" 
+                     class="respuesta-item"
+                     [class.selected]="estaSeleccionada(i, j)"
+                     [class.correcta]="esRespuestaCorrecta(i, j)"
+                     [class.incorrecta]="esRespuestaIncorrecta(i, j)"
+                     (click)="seleccionarRespuesta(i, j)">
+                    
+                    <div class="respuesta-radio" [class.selected]="estaSeleccionada(i, j)"></div>
+                    <span class="respuesta-texto">{{respuesta.texto}}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botones -->
+    <div class="botones-container">
+        <button class="btn-examen" 
+                [disabled]="!puedeVerResultado()"
+                (click)="verResultado()">
+            {{getTextoBotonResultado()}}
+        </button>
+    </div>
+
+    <!-- Resultado -->
+    <div class="resultado-container" 
+         [class.hidden]="!resultado.mostrar" 
+         id="resultado-container">
+        <div class="resultado-titulo">Tu resultado fue de:</div>
+        <div class="resultado-porcentaje">{{resultado.porcentaje}}%</div>
+        <div class="resultado-detalle">
+            {{resultado.correctas}} respuestas correctas de {{progreso.total}}
+        </div>
+    </div>
+
+    <!-- Botón Repetir -->
+    <div class="botones-container" [class.hidden]="!resultado.mostrar">
+        <button class="btn-repetir" (click)="repetirExamen()">
+            Pasar al contenido
+        </button>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-section">
+            <div class="left">
+                <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" alt="Logo Bioprode" style="width: 250px; height: 75px;" />
+            </div>
+            <br>
+            <p>Formando líderes a través del deporte.</p>
+        </div>
+
+        <div class="footer-section">
+            <h4>Enlaces</h4>
+            <ul>
+                <li><a href="/">Inicio</a></li>
+                <li><a href="/quienes-somos">¿Quiénes somos?</a></li>
+                <li><a href="/cursos">Contrato</a></li>
+                <li><a href="/contacto">Contacto</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h4>Contacto</h4>
+            <p>Email: contactobioprode.mx</p>
+            <p>Tel: +52 428 123 4567</p>
+            <p>Dolores Hidalgo, Guanajuato</p>
+        </div>
+
+        <div class="footer-section social">
+            <h4>Síguenos</h4>
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-youtube"></i></a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2025 Bioprode. Todos los derechos reservados.
+    </div>
+</footer>

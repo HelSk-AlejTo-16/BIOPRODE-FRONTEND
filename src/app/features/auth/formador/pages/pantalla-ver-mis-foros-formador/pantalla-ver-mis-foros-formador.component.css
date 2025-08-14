@@ -1,0 +1,680 @@
+/* mis-foros.component.css */
+
+/* Header - Manteniendo el estilo base */
+.header {
+    background-color: #e0e0e0;
+    padding: 10px 0;
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .logo {
+        height: 40px;
+        width: auto;
+        margin-bottom: 8px;
+    }
+
+    .left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        .logo {
+            height: 40px;
+            width: auto;
+        }
+    }
+
+    .texto-bienvenido {
+        margin-left: 105px;
+        font-weight: 500;
+        color: #333;
+    }
+}
+
+/* Botones del header */
+.butonera-instructor {
+    display: flex;
+    position: relative;
+    text-align: center;
+}
+
+.button-instructor {
+    background-color: #547230;
+    color: white;
+    border: none;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    border-radius: 100px;
+    padding: 12px 20px;
+    gap: 20px;
+    width: 170px;
+    margin-left: 15px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.button-instructor:hover {
+    background-color: #658a3a;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    transform: translateY(-1px);
+}
+
+.button-instructor .btn_instructor {
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    color: inherit;
+}
+
+.button-instructor i {
+    position: relative;
+    font-size: 16px;
+    display: inline-flex;
+    align-items: center;
+    padding: 2px;
+    margin-left: 4px;
+    top: 2px;
+}
+
+.button-profile {
+    background-color: #547230;
+    color: white;
+    border: none;
+    border-radius: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 20px;
+    margin-right: 15px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.button-profile:hover {
+    background-color: #658a3a;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    transform: translateY(-1px);
+}
+
+.button-profile .btn_profile {
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    color: inherit;
+}
+
+/* Contenedores principales */
+.inicio-container-blanco {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    margin: 0px;
+    display: flex;
+    justify-content: center;
+}
+
+.text-box-blanco {
+    background-color: white;
+    padding: 30px;
+    padding-bottom: 0px;
+    border-radius: 8px;
+    flex: 2;
+    color: #1b3a05;
+    border: 1px solid #d6d6d6;
+}
+
+.text-box-blanco h2 {
+    margin-top: 0;
+    font-size: 24px;
+}
+
+.text-box-blanco p {
+    margin: 10px 0 0 0;
+    font-size: 16px;
+}
+
+.inicio-container-verde {
+    background-color: #e1f3bc;
+    padding: 40px;
+    border-radius: 10px;
+    margin: 30px;
+    display: flex;
+    border: 1px solid #d6d6d6;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    margin-bottom: 20px;
+}
+
+.breadcrumb-link {
+    color: #658a3d;
+    text-decoration: none;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.breadcrumb-link:hover {
+    color: #547230;
+    text-decoration: underline;
+}
+
+/* Contenedor específico de mis foros */
+.mis-foros-container {
+    background-color: white;
+    border-radius: 10px;
+    padding: 30px;
+    border: 1px solid #d6d6d6;
+    width: 100%;
+}
+
+/* Acciones superiores */
+.acciones-superiores {
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-nuevo-foro {
+    background-color: #547230;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-nuevo-foro:hover {
+    background-color: #658a3a;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.btn-nuevo-foro i {
+    font-size: 16px;
+}
+
+/* Lista de foros */
+.foros-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.foro-item {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 10px;
+    padding: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.foro-item:hover {
+    background-color: #f0f8ff;
+    border-color: #658a3d;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.foro-contenido {
+    flex: 1;
+    margin-right: 20px;
+}
+
+.foro-header {
+    margin-bottom: 15px;
+}
+
+.foro-titulo {
+    margin: 0 0 10px 0;
+    font-size: 20px;
+    font-weight: bold;
+    color: #1b3a05;
+    line-height: 1.3;
+}
+
+.foro-meta {
+    display: flex;
+    gap: 20px;
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.foro-fecha {
+    font-style: italic;
+}
+
+.foro-respuestas {
+    font-weight: 500;
+    color: #547230;
+}
+
+.foro-descripcion {
+    font-size: 16px;
+    color: #333;
+    margin: 0 0 15px 0;
+    line-height: 1.4;
+    font-weight: 500;
+    font-style: italic;
+}
+
+.foro-contenido-preview {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.5;
+    text-align: justify;
+}
+
+/* Acciones del foro */
+.foro-acciones {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 100px;
+}
+
+.btn-accion {
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.btn-ver {
+    background-color: #17a2b8;
+    color: white;
+}
+
+.btn-ver:hover {
+    background-color: #138496;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-editar {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.btn-editar:hover {
+    background-color: #e0a800;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-eliminar {
+    background-color: #dc3545;
+    color: white;
+}
+
+.btn-eliminar:hover {
+    background-color: #c82333;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-accion i {
+    font-size: 12px;
+}
+
+/* Estado sin foros */
+.no-foros {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 300px;
+    padding: 40px;
+}
+
+.no-foros-content {
+    text-align: center;
+    max-width: 400px;
+}
+
+.no-foros-content i {
+    font-size: 48px;
+    color: #d6d6d6;
+    margin-bottom: 20px;
+}
+
+.no-foros-content h3 {
+    color: #1b3a05;
+    font-size: 22px;
+    margin: 0 0 15px 0;
+}
+
+.no-foros-content p {
+    color: #666;
+    font-size: 16px;
+    margin: 0 0 25px 0;
+    line-height: 1.5;
+}
+
+.btn-crear-primero {
+    background-color: #547230;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-crear-primero:hover {
+    background-color: #658a3a;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Modales */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background-color: white;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.modal-small {
+    max-width: 450px;
+}
+
+.modal-header {
+    padding: 20px 25px 15px;
+    border-bottom: 1px solid #e9ecef;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    margin: 0;
+    color: #1b3a05;
+    font-size: 20px;
+}
+
+.btn-cerrar-modal {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #666;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.btn-cerrar-modal:hover {
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+.modal-body {
+    padding: 25px;
+}
+
+.form-edicion {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.campo-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.campo-formulario label {
+    font-weight: 600;
+    color: #333;
+    font-size: 14px;
+}
+
+.input-formulario,
+.textarea-formulario {
+    border: 1px solid #d6d6d6;
+    border-radius: 6px;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+}
+
+.input-formulario:focus,
+.textarea-formulario:focus {
+    outline: none;
+    border-color: #658a3d;
+    box-shadow: 0 0 0 2px rgba(101, 138, 61, 0.2);
+}
+
+.textarea-formulario {
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.modal-footer {
+    padding: 15px 25px 20px;
+    border-top: 1px solid #e9ecef;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.btn-cancelar {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-cancelar:hover {
+    background-color: #5a6268;
+    transform: translateY(-1px);
+}
+
+.btn-guardar {
+    background-color: #547230;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-guardar:hover {
+    background-color: #658a3a;
+    transform: translateY(-1px);
+}
+
+/* Modal de confirmación */
+.confirmacion-content {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.warning-icon {
+    font-size: 48px;
+    color: #ffc107;
+    margin-bottom: 20px;
+}
+
+.confirmacion-content p {
+    margin: 10px 0;
+    color: #333;
+    font-size: 16px;
+}
+
+.confirmacion-content strong {
+    color: #1b3a05;
+    font-size: 18px;
+    display: block;
+    margin: 15px 0;
+}
+
+.warning-text {
+    color: #dc3545 !important;
+    font-size: 14px !important;
+    font-style: italic;
+}
+
+.btn-eliminar-confirmar {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-eliminar-confirmar:hover {
+    background-color: #c82333;
+    transform: translateY(-1px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .inicio-container-verde {
+        margin: 20px;
+        padding: 20px;
+    }
+    
+    .mis-foros-container {
+        padding: 20px;
+    }
+    
+    .foro-item {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .foro-contenido {
+        margin-right: 0;
+    }
+    
+    .foro-acciones {
+        flex-direction: row;
+        justify-content: center;
+        min-width: auto;
+    }
+    
+    .foro-meta {
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .acciones-superiores {
+        justify-content: center;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: 10px;
+    }
+    
+    .modal-footer {
+        flex-direction: column;
+    }
+    
+    .btn-cancelar,
+    .btn-guardar,
+    .btn-eliminar-confirmar {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .butonera-instructor {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .button-instructor {
+        width: 100%;
+        margin-left: 0;
+    }
+    
+    .texto-bienvenido {
+        margin-left: 0;
+        text-align: center;
+        margin: 10px 0;
+    }
+    
+    .header .container {
+        flex-direction: column;
+        gap: 15px;
+    }
+}

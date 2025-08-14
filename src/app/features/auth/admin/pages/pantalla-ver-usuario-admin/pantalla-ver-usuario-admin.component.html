@@ -1,0 +1,138 @@
+<header class="header">
+    <div class="container">
+        <div class="left">
+            <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" />
+
+
+        </div>
+
+        <!--Navegación-->
+        <nav class="nav">
+            <div class="topnav">
+                <i class="bi bi-search"></i> <input type="text" placeholder="Buscar">
+            </div>
+
+        </nav>
+        <div class="texto-bienvenido">Bienvenido Usuario</div>
+
+        <div class="button-profile">
+
+            Perfil<button (click)="goToProfile()" class="btn_profile"><i class="bi bi-people-fill"></i></button>
+
+
+        </div>
+
+    </div>
+
+</header>
+
+<br>
+  <!-- Filtros y buscador -->
+  <div class="filters-container">
+    <div class="search-section">
+      <input type="text" 
+             placeholder="Buscar alumno por nombre o email..." 
+             class="search-input"
+             #searchInput
+             (input)="buscarAlumno(searchInput.value)">
+    </div>
+    
+    <div class="filter-section">
+      <label for="courseFilter" class="filter-label">Filtrar por curso:</label>
+      <select #courseSelect 
+        id="courseFilter" 
+        class="course-filter"
+        (change)="filtrarPorCursoConRef(courseSelect.value)">
+  <option value="todos">Todos los cursos</option>
+  <option *ngFor="let curso of cursosDisponibles" [value]="curso">
+    {{ curso }} ({{ getNumeroAlumnosPorCurso(curso) }} alumnos)
+  </option>
+</select>
+    </div>
+    
+    <div class="stats-section">
+      <p class="total-students">Total de alumnos: {{ getTotalAlumnos() }}</p>
+      <p class="total-courses">Cursos disponibles: {{ getTotalCursos() }}</p>
+    </div>
+  </div>
+
+  <div class="carousel-container">
+    <div class="students-grid">
+      <div *ngFor="let alumno of alumnosVisibles" class="student-card">
+        <div class="student-header">
+          <h3>{{ alumno.nombre }}</h3>
+        </div>
+        <div class="student-image">
+          <img [src]="alumno.foto" [alt]="alumno.nombre" />
+        </div>
+        <div class="student-content">
+          <div class="student-info">
+            <p class="student-age"><strong>Edad:</strong> {{ alumno.edad }} años</p>
+            <p class="student-location"><strong>Lugar donde vive:</strong> {{ alumno.ubicacion }}</p>
+            <p class="student-phone"><strong>Teléfono:</strong> {{ alumno.telefono }}</p>
+            <p class="student-email"><strong>Email:</strong> {{ alumno.email }}</p>
+            <p class="student-enrollment"><strong>Inscrito:</strong> {{ alumno.fechaInscripcion | date:'dd/MM/yyyy' }}</p>
+            <p class="student-rol"><strong>Rol:</strong>{{alumno.rol}}</p>
+          </div>
+          <div class="student-courses">
+            <p class="courses-title"><strong>Cursos:</strong></p>
+            <div class="courses-list">
+              <span *ngFor="let curso of alumno.cursos" class="course-tag">
+                {{ curso }}
+              </span>
+            </div>
+          </div>
+          <button class="btn-ver-detalle" (click)="verDetalleAlumno(alumno.id)">
+            Ver con detalle →
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Indicadores de navegación -->
+    <div class="carousel-indicators">
+      <button *ngFor="let indicator of pageIndicators; let i = index" class="indicator"
+        [class.active]="i === currentIndex" (click)="goToPage(i)">
+      </button>
+    </div>
+  </div>
+  <br>
+  <br>
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-section">
+            <div class="left">
+                <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" />
+            </div>
+            <br>
+            <p>Formando líderes a través del deporte.</p>
+        </div>
+
+        <div class="footer-section">
+            <h4>Enlaces</h4>
+            <ul>
+                <li><a routerLink="/">Inicio</a></li>
+                <li><a routerLink="/quienes-somos">¿Quiénes somos?</a></li>
+                <li><a routerLink="/cursos">Contrato</a></li>
+                <li><a routerLink="/contacto">Contacto</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h4>Contacto</h4>
+            <p>Email: contactoabioprode.mx</p>
+            <p>Tel: +52 428 123 4567</p>
+            <p>Dolores Hidalgo, Guanajuato</p>
+        </div>
+
+        <div class="footer-section social">
+            <h4>Síguenos</h4>
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-youtube"></i></a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2025 Biorpode. Todos los derechos reservados.
+    </div>
+</footer>

@@ -1,0 +1,242 @@
+<header class="header">
+  <div class="container">
+    <div class="left">
+      <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" />
+    </div>
+
+    <nav class="nav">
+      <div class="topnav">
+        <i class="bi bi-search"></i> 
+        <input type="text" placeholder="Buscar">
+      </div>
+    </nav>
+
+    <div class="texto-bienvenido">Bienvenido Usuario</div>
+    
+    <div class="button-profile" (click)="volverInicio()">
+      <button class="btn-back">
+        <i class="bi bi-arrow-left"></i> Volver
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Contenido Principal -->
+<div class="curso-container" *ngIf="curso">
+  
+  <!-- Sección Principal del Curso -->
+  <div class="curso-main-section">
+    
+    <!-- Información Principal -->
+    <div class="curso-info-principal">
+      
+      <!-- Imagen del Curso -->
+      <div class="curso-imagen-container">
+        <img [src]="curso.imagen" [alt]="curso.titulo" class="curso-imagen">
+        
+        <!-- Badge de Nivel -->
+        <div class="nivel-badge">
+          <span class="nivel-principal">{{ curso.nivel }}</span>
+        </div>
+        
+        <!-- Rating -->
+        <div class="rating-container">
+          <div class="stars">
+            <span *ngFor="let star of getStarArray(curso.rating)" 
+                  class="star" 
+                  [ngClass]="{
+                    'full': star === 'full',
+                    'half': star === 'half',
+                    'empty': star === 'empty'
+                  }">
+              ★
+            </span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Detalles del Curso -->
+      <div class="curso-detalles">
+        <h1 class="curso-titulo">{{ curso.titulo }}</h1>
+        <p class="curso-descripcion">{{ curso.descripcion }}</p>
+        
+        <!-- Información adicional -->
+        <div class="curso-meta">
+          <div class="meta-item">
+            <i class="bi bi-person-fill"></i>
+            <span>Instructor: {{ curso.instructor }}</span>
+          </div>
+          <div class="meta-item">
+            <i class="bi bi-clock-fill"></i>
+            <span>Duración: {{ curso.duracion }}</span>
+          </div>
+          <div class="meta-item">
+            <i class="bi bi-calendar-fill"></i>
+            <span>Inicio: {{ formatearFecha(curso.fechaInicio) }}</span>
+          </div>
+          <div class="meta-item">
+            <i class="bi bi-tag-fill"></i>
+            <span>{{ formatearPrecio(curso.precio) }}</span>
+          </div>
+        </div>
+        
+       <div class="botones-container">
+  <button class="btn-inscribirse" (click)="inscribirse()">
+    Inscribirse
+  </button>
+  
+  <button class="btn-editarCurso" (click)="EditarCurso()">
+    Editar curso
+  </button>
+</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sección de Contenido y Requisitos -->
+  <div class="curso-detalles-section">
+    
+    <!-- Contenido del Curso -->
+    <div class="contenido-card">
+      <h2>Contenido:</h2>
+      <ul class="contenido-lista">
+        <li *ngFor="let item of curso.contenido">
+          <i class="bi bi-check-circle-fill"></i>
+          {{ item }}
+        </li>
+      </ul>
+    </div>
+
+    <!-- Requisitos -->
+    <div class="requisitos-card">
+      <h2>Requisitos:</h2>
+      <ul class="requisitos-lista">
+        <li *ngFor="let requisito of curso.requisitos">
+          <i class="bi bi-arrow-right-circle-fill"></i>
+          {{ requisito }}
+        </li>
+      </ul>
+    </div>
+
+    <!-- Categorías -->
+    <div class="categorias-section">
+      <div class="categoria-tag">
+        <span>Categoría 1</span>
+      </div>
+      <div class="categoria-tag">
+        <span>Categoría 1</span>
+      </div>
+      <div class="categoria-tag">
+        <span>Categoría 1</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Otros Cursos -->
+  <div class="otros-cursos-section">
+    <h2>Otros cursos:</h2>
+    
+    <div class="otros-cursos-grid">
+      <div *ngFor="let otroCurso of cursos" class="otro-curso-card" (click)="verOtroCurso(otroCurso.id)"> <!--Que compartan categoria-->
+        <div class="otro-curso-imagen">
+          <img [src]="otroCurso.imagen" [alt]="otroCurso.titulo">
+        </div>
+        <div class="otro-curso-info">
+          <h4>{{ otroCurso.titulo }}</h4>
+          <p>{{ otroCurso.descripcion | slice:0:100 }}...</p>
+          <div class="otro-curso-meta">
+            <span class="nivel">{{ otroCurso.nivel }}</span>
+            <div class="rating-small">
+              <span *ngFor="let star of getStarArray(otroCurso.rating)" 
+                    class="star-small" 
+                    [ngClass]="{
+                      'full': star === 'full',
+                      'half': star === 'half',
+                      'empty': star === 'empty'
+                    }">
+                ★
+              </span>
+              <span class="rating-number">({{ otroCurso.rating }})</span>
+            </div>
+          </div>
+          <button class="btn-ver-curso" (click)="verOtroCurso(otroCurso.id)">Ver curso → </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Mensaje de error si no se encuentra el curso -->
+<div class="error-container" *ngIf="!curso">
+  <div class="error-message">
+    <h2>Curso no encontrado</h2>
+    <p>Lo sentimos, el curso que buscas no está disponible.</p>
+    <button class="btn-volver" (click)="volverInicio()">
+      <i class="bi bi-arrow-left"></i> Volver al inicio
+    </button>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-section">
+      <div class="left">
+        <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" />
+      </div>
+      <br>
+      <p>Formando líderes a través del deporte.</p>
+    </div>
+
+    <div class="footer-section">
+      <h4>Enlaces</h4>
+      <ul>
+        <li><a routerLink="/">Inicio</a></li>
+        <li><a routerLink="/quienes-somos">¿Quiénes somos?</a></li>
+        <li><a routerLink="/cursos">Contrato</a></li>
+        <li><a routerLink="/contacto">Contacto</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4>Contacto</h4>
+      <p>Email: contactobioprode.mx</p>
+      <p>Tel: +52 428 123 4567</p>
+      <p>Dolores Hidalgo, Guanajuato</p>
+    </div>
+
+    <div class="footer-section social">
+      <h4>Síguenos</h4>
+      <a href="#"><i class="bi bi-facebook"></i></a>
+      <a href="#"><i class="bi bi-instagram"></i></a>
+      <a href="#"><i class="bi bi-youtube"></i></a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 Bioprode. Todos los derechos reservados.
+  </div>
+</footer>
+<!-- Alertas -->
+
+<div class="alerts-container">
+   
+
+    <div *ngIf="showSuccessAlert" class="alert alert-success">
+        <div class="alert-content">
+            <i class="alert-icon"><i class="bi bi-check-circle-fill"></i></i>
+            <span>¡Se a inscrito correctamente al curso [Nombre del curso]!</span>
+        </div>
+        <button class="alert-close" (click)="closeSuccessAlert()">×</button>
+    </div>
+        <div *ngIf="showSuccessAlerto" class="alert alert-success">
+        <div class="alert-content">
+            <i class="alert-icon"><i class="bi bi-check-circle-fill"></i></i>
+            <span>¡Yendo a Editar!</span>
+        </div>
+        <button class="alert-close" (click)="closeSuccessAlert()">×</button>
+    </div>
+</div>
+
+
+   

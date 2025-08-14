@@ -1,0 +1,107 @@
+<header class="header">
+    <div class="container">
+        <div class="left">
+            <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" />
+        </div>
+        <div class="texto-bienvenido">Bienvenido Usuario</div>
+        <div class="butonera-instructor">
+            <div class="button-instructor">
+                Crear Curso <button (click)="goToCreate()" class="btn_instructor"><i
+                        class="bi bi-plus-circle"></i></button>
+            </div>
+            <div class="button-instructor">
+                Ver Estudiantes <button (click)=" goToStudents()" class="btn_instructor"><i
+                        class="bi bi-person-arms-up"></i></button>
+            </div>
+            <div class="button-instructor">
+                 <button (click)="goToInicio()" class="btn_instructor">Menú principal<i
+                        class="bi bi-house-fill"></i></button>
+            </div>
+        </div>
+        <div class="button-profile">
+            Perfil<button (click)="goToProfile()" class="btn_profile"><i class="bi bi-people-fill"></i></button>
+        </div>
+    </div>
+</header>
+
+<div class="inicio-container-blanco">
+    <div class="text-box-blanco">
+        <div class="foros-header">
+            <h2 class="foros-title">Foros:</h2>
+            <div class="botones-container">
+                <button (click)="crearForo()" class="button-crear">
+                    Crear Foro
+                    <i class="bi bi-chat-dots-fill"></i>
+                </button>
+                <button (click)="goToGestion()" class="button-gestionar">
+                    Gestionar Foros
+                    <i class="bi bi-gear-fill"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+        
+
+<div class="inicio-container-verde">
+    <div class="inicio-container-blanco">
+        <div class="text-box-blanco">
+            <h2>Zona general</h2>
+            <br>
+
+            <!-- Contenedor para todos los foros en vertical -->
+            <div class="foros-container">
+
+
+                <a href="/pantalla-tema-formador/{{foro.id}}" class="foro-container" *ngFor="let foro of foros"
+                    (click)="irAlForo(foro.id)">
+                    <div class="foro-content">
+                        <p class="foro-title">{{foro.titulo}}</p>
+                        <p class="foro-description">{{foro.descripcion}}</p>
+                    </div>
+                </a>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-section">
+            <div class="left">
+                <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" />
+            </div>
+            <br>
+            <p>Formando líderes a través del deporte.</p>
+        </div>
+
+        <div class="footer-section">
+            <h4>Enlaces</h4>
+            <ul>
+                <li><a routerLink="/">Inicio</a></li>
+                <li><a routerLink="/quienes-somos">¿Quiénes somos?</a></li>
+                <li><a routerLink="/cursos">Contrato</a></li>
+                <li><a routerLink="/contacto">Contacto</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h4>Contacto</h4>
+            <p>Email: contactoabioprode.mx</p>
+            <p>Tel: +52 428 123 4567</p>
+            <p>Dolores Hidalgo, Guanajuato</p>
+        </div>
+
+        <div class="footer-section social">
+            <h4>Síguenos</h4>
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-youtube"></i></a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2025 Biorpode. Todos los derechos reservados.
+    </div>
+</footer>

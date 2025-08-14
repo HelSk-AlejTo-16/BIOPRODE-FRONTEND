@@ -1,0 +1,141 @@
+<header class="header">
+  <div class="container">
+    <div class="left">
+      <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" alt="Logo Bioprode" />
+    </div>
+
+    <nav class="nav">
+      <div class="topnav">
+        <i class="bi bi-search"></i>
+        <input type="text" placeholder="Buscar">
+      </div>
+    </nav>
+
+    <div class="texto-bienvenido">¡Bienvenido Usuario!</div>
+
+    <div class="button-profile" (click)="goToProfile()">
+      Regresar
+      <button class="btn_profile">
+        <i class="bi bi-arrow-left"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Main Content -->
+<div class="main-content">
+  <div class="courses-header">
+    <h1>Ver mis Cursos</h1>
+    
+    <!-- Filtros -->
+    <div class="filters-container">
+      <select [(ngModel)]="filterStatus" (change)="onFilterChange()" class="filter-select">
+        <option value="todos">Todos los cursos</option>
+        <option value="activo">Cursos activos</option>
+        <option value="inactivo">Cursos inactivos</option>
+        <option value="pendiente">Cursos pendientes</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Courses Container -->
+  <div class="courses-container">
+    <div *ngFor="let curso of cursosFiltered" class="course-card">
+      <div class="card-content">
+        <div class="course-info">
+          <h3 class="course-title">{{ curso.titulo }}</h3>
+          
+          <div class="info-row">
+            <span class="label">Descripción:</span>
+            <p class="value">{{ curso.descripcion }}</p>
+          </div>
+          
+          <div class="info-row">
+            <span class="label">Categoría:</span>
+            <span class="value">{{ curso.categoria }}</span>
+          </div>
+          
+          <div class="course-rating">
+            <span class="label">Calificación del Curso:</span>
+            <div class="stars">
+              <i *ngFor="let star of getStarsArray(curso.calificacion)" 
+                 class="bi" 
+                 [ngClass]="star ? 'bi-star-fill star' : 'bi-star star empty'">
+              </i>
+            </div>
+          </div>
+        </div>
+        
+        <div class="course-image">
+          <span class="label">Imagen:</span>
+          <div class="image-placeholder">
+            <img *ngIf="curso.imagen; else noImage" 
+                 [src]="curso.imagen" 
+                 [alt]="curso.titulo"
+                 class="course-img">
+            <ng-template #noImage>
+              <i class="bi bi-image" style="font-size: 24px;"></i>
+            </ng-template>
+          </div>
+        </div>
+        
+        <div class="course-students">
+          <span class="label">Número de alumnos:</span>
+          <div class="student-count">{{ curso.numeroAlumnos }}</div>
+          <small class="value">Aprobación de los estudiantes</small>
+        </div>
+      </div>
+      
+      <div class="card-actions">
+        <button class="btn-details" (click)="verDetallesCurso(curso.id)">
+          Ver con detalle
+          <i class="bi bi-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mensaje cuando no hay cursos -->
+    <div *ngIf="cursosFiltered.length === 0" class="no-courses">
+      <p>No se encontraron cursos que coincidan con los filtros aplicados.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-section">
+      <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" alt="Logo" />
+      <br><br>
+      <p>Formando líderes a través del deporte.</p>
+    </div>
+    
+    <div class="footer-section">
+      <h4>Enlaces</h4>
+      <ul>
+        <li><a routerLink="/">Inicio</a></li>
+        <li><a routerLink="/quienes-somos">¿Quiénes somos?</a></li>
+        <li><a routerLink="/cursos">Contrato</a></li>
+        <li><a routerLink="/contacto">Contacto</a></li>
+      </ul>
+    </div>
+    
+    <div class="footer-section">
+      <h4>Contacto</h4>
+      <p>Email: contactobioprode.mx</p>
+      <p>Tel: +52 428 123 4567</p>
+      <p>Dolores Hidalgo, Guanajuato</p>
+    </div>
+    
+    <div class="footer-section social">
+      <h4>Síguenos</h4>
+      <a href="#" target="_blank"><i class="bi bi-facebook"></i></a>
+      <a href="#" target="_blank"><i class="bi bi-instagram"></i></a>
+      <a href="#" target="_blank"><i class="bi bi-youtube"></i></a>
+    </div>
+  </div>
+  
+  <div class="footer-bottom">
+    © 2025 Bioprode. Todos los derechos reservados.
+  </div>
+</footer>

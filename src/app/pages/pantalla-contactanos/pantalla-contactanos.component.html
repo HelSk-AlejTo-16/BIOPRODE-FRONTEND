@@ -1,0 +1,161 @@
+<header class="header">
+    <div class="container">
+        <div class="left">
+            <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" />
+          
+            <span class="slogan">Eslogan</span>
+        </div>
+
+        <!--Navegación-->
+        <nav class="nav">
+            <a href="#quienes-somos">¿Quienes somos? </a>
+            <span class="divider">|</span>
+            <a href="#objetivos">Nuestros objetivos</a>
+            <span class="divider">|</span>
+            <a href="#vision">Visión</a>
+             <span class="divider">|</span>
+            <a href="#mision">Misión</a>
+        </nav>
+        <div class="buttons">
+            <button (click)= "goToLogin()" class="btn_login">Iniciar sesión</button>
+            <button (click)= "goToRegister()"  class="btn_join">¡Unete al cambio!</button>
+
+
+
+        </div>
+    </div>
+</header>
+
+<div class="contacto-container">
+  <div class="contacto-card">
+    <div class="contacto-header">
+      <h1>¡Contáctanos!</h1>
+    </div>
+    
+    <form class="contacto-form" (ngSubmit)="onSubmit()" #contactForm="ngForm">
+      <!-- Nombre y apellidos -->
+      <div class="form-group full-width">
+        <input 
+          type="text" 
+          id="nombreApellidos"
+          name="nombreApellidos"
+          placeholder="Nombre y apellidos"
+          [(ngModel)]="contactData.nombreApellidos"
+          required
+          #nombreApellidos="ngModel"
+          class="form-input"
+        >
+        <div *ngIf="nombreApellidos.invalid && nombreApellidos.touched" class="error-message">
+          El nombre y apellidos son requeridos
+        </div>
+      </div>
+
+      <!-- Email y Teléfono -->
+      <div class="form-row">
+        <div class="form-group half-width">
+          <input 
+            type="email" 
+            id="email"
+            name="email"
+            placeholder="Email"
+            [(ngModel)]="contactData.email"
+            required
+            email
+            #email="ngModel"
+            class="form-input"
+          >
+          <div *ngIf="email.invalid && email.touched" class="error-message">
+            <span *ngIf="email.errors?.['required']">El email es requerido</span>
+            <span *ngIf="email.errors?.['email']">Ingresa un email válido</span>
+          </div>
+        </div>
+
+        <div class="form-group half-width">
+          <input 
+            type="tel" 
+            id="telefono"
+            name="telefono"
+            placeholder="Teléfono"
+            [(ngModel)]="contactData.telefono"
+            #telefono="ngModel"
+            class="form-input"
+          >
+        </div>
+      </div>
+
+      <!-- Mensaje -->
+      <div class="form-group full-width">
+        <textarea 
+          id="mensaje"
+          name="mensaje"
+          placeholder="Mensaje"
+          rows="6"
+          [(ngModel)]="contactData.mensaje"
+          required
+          #mensaje="ngModel"
+          class="form-textarea"
+        ></textarea>
+        <div *ngIf="mensaje.invalid && mensaje.touched" class="error-message">
+          El mensaje es requerido
+        </div>
+      </div>
+
+      <!-- Botón enviar -->
+      <div class="form-actions">
+        <button 
+          type="submit" 
+          class="btn-enviar"
+          [disabled]="contactForm.invalid || isSubmitting"
+        >
+          <span *ngIf="!isSubmitting">Enviar</span>
+          <span *ngIf="isSubmitting">Enviando...</span>
+        </button>
+      </div>
+    </form>
+
+    <!-- Mensaje de éxito -->
+    <div *ngIf="showSuccessMessage" class="success-message">
+      <p>¡Mensaje enviado con éxito! Nos pondremos en contacto contigo pronto.</p>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-section">
+      <div class="left">
+            <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" />
+        </div>
+        <br>
+      <p>Formando líderes a través del deporte.</p>
+    </div>
+
+    <div class="footer-section">
+      <h4>Enlaces</h4>
+      <ul>
+        <li><a routerLink="/">Inicio</a></li>
+        <li><a routerLink="/quienes-somos">¿Quiénes somos?</a></li>
+        <li><a routerLink="/cursos">Contrato</a></li>
+        <li><a routerLink="/contacto">Contacto</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4>Contacto</h4>
+      <p>Email: contactoabioprode.mx</p>
+      <p>Tel: +52 428 123 4567</p>
+      <p>Dolores Hidalgo, Guanajuato</p>
+    </div>
+
+    <div class="footer-section social">
+      <h4>Síguenos</h4>
+      <a href="#"><i class="bi bi-facebook"></i></a>
+      <a href="#"><i class="bi bi-instagram"></i></a>
+      <a href="#"><i class="bi bi-youtube"></i></a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 Biorpode. Todos los derechos reservados.
+  </div>
+</footer>

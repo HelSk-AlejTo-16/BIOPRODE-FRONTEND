@@ -1,0 +1,157 @@
+<header class="header">
+  <div class="container">
+    <div class="left">
+      
+      <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" (click)="volverACursos()" />
+    </div>
+    <!--Navegación-->
+   
+    <div class="texto-bienvenido">Bienvenido Usuario</div>
+    <div class="button-profile" (click)="goToProfile()">
+     <button class="btn_profile"><i class="bi bi-house"></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="contenido-container" *ngIf="curso">
+  <!-- Header del curso -->
+  <div class="curso-header">
+    <h1 class="curso-titulo">{{ curso.nombre }}</h1>
+    <p class="curso-descripcion">{{ curso.descripcion }}</p>
+  </div>
+
+  <!-- Indicador de progreso -->
+  <div class="progreso-container">
+    <div class="progreso-texto">
+      Sección {{ seccionActual + 1 }} de {{ curso.contenido.length }}
+    </div>
+    <div class="progreso-barra">
+      <div class="progreso-fill" [style.width.%]="obtenerProgreso()"></div>
+    </div>
+    
+    <!-- Indicador de lecciones completadas -->
+    <div class="completadas-info">
+      <span class="completadas-texto">
+        Lecciones completadas: {{ obtenerLeccionesCompletadas() }} / {{ curso.contenido.length }}
+      </span>
+      <div class="completadas-barra">
+        <div class="completadas-fill" [style.width.%]="obtenerProgresoCompletado()"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenido actual -->
+  <div class="seccion-card" *ngIf="obtenerContenidoActual() as contenido">
+    <div class="seccion-header">
+      <h2 class="seccion-titulo">Sección {{ seccionActual + 1 }}</h2>
+      <h3 class="seccion-subtitulo">{{ contenido.titulo }}</h3>
+      
+      <!-- Indicador de lección completada -->
+      <div class="leccion-estado" *ngIf="leccionActualCompletada()">
+        <i class="bi bi-check-circle-fill text-success"></i>
+        <span class="completada-texto">¡Lección completada!</span>
+      </div>
+    </div>
+
+    <div class="seccion-contenido">
+      <!-- Contenido con imagen -->
+      <div class="contenido-layout" *ngIf="contenido.imagen && !contenido.video">
+        <div class="contenido-imagen">
+          <img [src]="contenido.imagen" [alt]="contenido.titulo" />
+        </div>
+        <div class="contenido-texto">
+          <p>{{ contenido.contenido }}</p>
+        </div>
+      </div>
+
+      <!-- Contenido con video -->
+      <div class="contenido-layout" *ngIf="contenido.video && !contenido.imagen">
+        <div class="contenido-video">
+          <video controls [src]="contenido.video">
+            Tu navegador no soporta el elemento de video.
+          </video>
+          <div class="video-placeholder" *ngIf="!contenido.video">
+            <i class="bi bi-play-circle"></i>
+          </div>
+        </div>
+        <div class="contenido-texto">
+          <p>{{ contenido.contenido }}</p>
+        </div>
+      </div>
+
+      <!-- Solo texto -->
+      <div class="contenido-solo-texto" *ngIf="!contenido.imagen && !contenido.video">
+        <p>{{ contenido.contenido }}</p>
+      </div>
+    </div>
+
+    <!-- Botón para marcar como completada -->
+    <div class="accion-leccion" *ngIf="!leccionActualCompletada()">
+      <button class="btn-completar" (click)="marcarComoCompletada()">
+        <i class="bi bi-check-circle"></i> Marcar como completada
+      </button>
+    </div>
+  </div>
+
+  <!-- Botones de navegación -->
+  <div class="botones-container">
+    <button
+      class="btn-navegacion btn-anterior"
+      (click)="seccionAnterior()"
+      [disabled]="seccionActual === 0">
+      <i class="bi bi-arrow-left"></i> Anterior
+    </button>
+
+    <!-- Botón siguiente o ir al examen -->
+    <div class="btn-group-siguiente">
+      <button
+        class="btn-navegacion btn-siguiente"
+        (click)="siguienteSeccion()"
+        [disabled]="!curso || seccionActual >= curso.contenido.length - 1"
+        *ngIf="!esUltimaLeccion() || !cursoCompletado">
+        Siguiente <i class="bi bi-arrow-right"></i>
+      </button>
+
+      <!-- Botón para ir al examen final -->
+      <button
+        class="btn-navegacion btn-examen"
+        (click)="irAExamenFinal()"
+        *ngIf="cursoCompletado">
+        <i class="bi bi-file-earmark-check"></i> Ir al Examen Final
+      </button>
+    </div>
+  </div>
+
+  <!-- Mensaje de curso completado -->
+  <div class="curso-completado-card" *ngIf="cursoCompletado">
+    <div class="completado-icon">
+      <i class="bi bi-trophy-fill"></i>
+    </div>
+    <h3>¡Felicidades! Has completado todas las lecciones</h3>
+    <p>Ya puedes realizar el examen final para obtener tu certificado.</p>
+    <button class="btn-examen-principal" (click)="irAExamenFinal()">
+      <i class="bi bi-file-earmark-check"></i> Realizar Examen Final
+    </button>
+  </div>
+
+  <!-- Paginación -->
+  <div class="paginacion-container">
+    <button
+      class="btn-pagina"
+      (click)="irASeccion(i - 1)"
+      [class.active]="seccionActual === i"
+      [class.completed]="leccionesCompletadas[i]"
+      *ngFor="let pagina of generarPaginasArray(); let i = index">
+      {{ pagina }}
+      <i class="bi bi-check-circle-fill" *ngIf="leccionesCompletadas[i]"></i>
+    </button>
+  </div>
+</div>
+
+<!-- Estado de carga -->
+<div class="loading-container" *ngIf="!curso">
+  <div class="loading-spinner">
+    <i class="bi bi-arrow-clockwise"></i>
+  </div>
+  <p>Cargando contenido del curso...</p>
+</div>

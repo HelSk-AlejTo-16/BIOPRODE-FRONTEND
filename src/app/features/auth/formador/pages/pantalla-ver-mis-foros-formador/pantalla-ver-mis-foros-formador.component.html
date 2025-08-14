@@ -1,0 +1,190 @@
+<header class="header">
+    <div class="container">
+        <div class="left">
+            <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" />
+        </div>
+        <div class="texto-bienvenido">Bienvenido Usuario</div>
+        <div class="butonera-instructor">
+            <div class="button-instructor"(click)="goToCreate()" >
+                Crear Curso <button class="btn_instructor"><i
+                        class="bi bi-plus-circle"></i></button>
+            </div>
+            <div class="button-instructor"(click)="goToStudents()">
+                Ver Estudiantes <button  class="btn_instructor"><i
+                        class="bi bi-person-arms-up"></i></button>
+            </div>
+            <div class="button-instructor" (click)="goToInicio()" >
+                Menú principal <button  class="btn_instructor"><i
+                        class="bi bi-house-fill"></i></button>
+            </div>
+        </div>
+        <div class="button-profile" (click)="goToProfile()">
+            Perfil<button  class="btn_profile"><i class="bi bi-people-fill"></i></button>
+        </div>
+    </div>
+</header>
+
+<div class="inicio-container-blanco">
+    <div class="text-box-blanco">
+        <div class="breadcrumb">
+            <a (click)="verTodosForos()" class="breadcrumb-link">← Volver a Foros</a>
+        </div>
+        <h2>Mis Foros</h2>
+        <p>Administra y edita los foros que has creado</p>
+        <br>
+    </div>
+</div>
+
+<div class="inicio-container-verde">
+    <div class="inicio-container-blanco">
+        <div class="mis-foros-container">
+            
+            <!-- Botón para crear nuevo foro -->
+            <div class="acciones-superiores">
+                <button class="btn-nuevo-foro" (click)="crearNuevoForo()">
+                    <i class="bi bi-plus-circle"></i>
+                    Crear Nuevo Foro
+                </button>
+            </div>
+
+            <!-- Lista de mis foros -->
+            <div class="foros-lista" *ngIf="misForos.length > 0">
+                <div class="foro-item" *ngFor="let foro of misForos; index as i">
+                    <div class="foro-contenido">
+                        <div class="foro-header">
+                            <h3 class="foro-titulo">{{foro.titulo}}</h3>
+                            <div class="foro-meta">
+                                <span class="foro-fecha">{{foro.fecha}}</span>
+                                <span class="foro-respuestas">{{foro.respuestas.length || 0}} respuestas</span>
+                            </div>
+                        </div>
+                        
+                        <p class="foro-descripcion">{{foro.descripcion}}</p>
+                        
+                        <div class="foro-contenido-preview">
+                            {{foro.contenido.length > 150 ? (foro.contenido.substring(0, 150) + '...') : foro.contenido}}
+                        </div>
+                    </div>
+                    
+                    <div class="foro-acciones">
+                        <button class="btn-accion btn-ver" (click)="verForo(foro.id)" title="Ver foro">
+                            <i class="bi bi-eye"></i>
+                            Ver
+                        </button>
+                        <button class="btn-accion btn-editar" (click)="editarForo(foro, i)" title="Editar foro">
+                            <i class="bi bi-pencil"></i>
+                            Editar
+                        </button>
+                        <button class="btn-accion btn-eliminar" (click)="confirmarEliminacion(foro, i)" title="Eliminar foro">
+                            <i class="bi bi-trash"></i>
+                            Eliminar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mensaje cuando no hay foros -->
+            <div class="no-foros" *ngIf="misForos.length === 0">
+                <div class="no-foros-content">
+                    <i class="bi bi-chat-text"></i>
+                    <h3>No tienes foros creados</h3>
+                    <p>Crea tu primer foro para comenzar a interactuar con tus estudiantes</p>
+                    <button class="btn-crear-primero" (click)="crearNuevoForo()">
+                        Crear mi primer foro
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de Edición -->
+<div class="modal-overlay" *ngIf="mostrarModalEdicion" (click)="cerrarModalEdicion()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+            <h3>Editar Foro</h3>
+            <button class="btn-cerrar-modal" (click)="cerrarModalEdicion()">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        
+        <div class="modal-body" *ngIf="foroEnEdicion">
+            <form class="form-edicion">
+                <div class="campo-formulario">
+                    <label for="titulo">Título *</label>
+                    <input 
+                        type="text" 
+                        id="titulo" 
+                        [(ngModel)]="foroEnEdicion.titulo" 
+                        name="titulo"
+                        class="input-formulario"
+                        placeholder="Título del foro"
+                        required>
+                </div>
+                
+                <div class="campo-formulario">
+                    <label for="descripcion">Descripción *</label>
+                    <textarea 
+                        id="descripcion" 
+                        [(ngModel)]="foroEnEdicion.descripcion" 
+                        name="descripcion"
+                        class="textarea-formulario"
+                        rows="3"
+                        placeholder="Descripción breve del foro"
+                        required></textarea>
+                </div>
+                
+                <div class="campo-formulario">
+                    <label for="contenido">Contenido *</label>
+                    <textarea 
+                        id="contenido" 
+                        [(ngModel)]="foroEnEdicion.contenido" 
+                        name="contenido"
+                        class="textarea-formulario"
+                        rows="8"
+                        placeholder="Contenido completo del foro"
+                        required></textarea>
+                </div>
+            </form>
+        </div>
+        
+        <div class="modal-footer">
+            <button class="btn-cancelar" (click)="cerrarModalEdicion()">
+                Cancelar
+            </button>
+            <button class="btn-guardar" (click)="guardarCambios()">
+                Guardar Cambios
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de Confirmación de Eliminación -->
+<div class="modal-overlay" *ngIf="mostrarModalEliminacion" (click)="cerrarModalEliminacion()">
+    <div class="modal-content modal-small" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+            <h3>Confirmar Eliminación</h3>
+            <button class="btn-cerrar-modal" (click)="cerrarModalEliminacion()">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        
+        <div class="modal-body" *ngIf="foroAEliminar">
+            <div class="confirmacion-content">
+                <i class="bi bi-exclamation-triangle warning-icon"></i>
+                <p>¿Estás seguro de que deseas eliminar el foro:</p>
+                <strong>"{{foroAEliminar.titulo}}"</strong>
+                <p class="warning-text">Esta acción no se puede deshacer y se eliminarán todas las respuestas asociadas.</p>
+            </div>
+        </div>
+        
+        <div class="modal-footer">
+            <button class="btn-cancelar" (click)="cerrarModalEliminacion()">
+                Cancelar
+            </button>
+            <button class="btn-eliminar-confirmar" (click)="eliminarForo()">
+                Sí, Eliminar
+            </button>
+        </div>
+    </div>
+</div>

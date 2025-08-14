@@ -1,0 +1,157 @@
+<header class="header">
+    <div class="container">
+        <div class="left">
+            <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" />
+        </div>
+        <!--Navegación-->
+       
+        <div class="texto-bienvenido">Bienvenido Usuario!</div>
+        <div class="button-profile" (click)="goToPerfil()">
+            <button  class="btn_profile">
+                <i class="bi bi-house"></i>
+            </button>
+        </div>
+    </div>
+</header>
+
+<div class="evaluacion-container">
+  <div class="evaluacion-card">
+    <div class="evaluacion-header">
+      <h1 *ngIf="!isEvaluationSubmitted">¿Qué te pareció el curso?</h1>
+      <h1 *ngIf="isEvaluationSubmitted">¡Evaluación completada!</h1>
+    </div>
+    
+    <form class="evaluacion-form" (ngSubmit)="onSubmit()" #evaluationForm="ngForm" *ngIf="!isEvaluationSubmitted">
+      
+      <!-- Pregunta sobre calidad -->
+      <div class="pregunta-container verde">
+        <h3 class="pregunta-titulo">¿Crees que este curso cumple con la calidad de Bioprode?</h3>
+        <div class="radio-group">
+          <div class="radio-option">
+            <input 
+              type="radio" 
+              id="calidad_si" 
+              name="calidadCurso" 
+              value="si"
+              [(ngModel)]="evaluationData.calidadCurso"
+              required
+              #calidadCurso="ngModel"
+            >
+            <label for="calidad_si" class="radio-label">Sí</label>
+          </div>
+          <div class="radio-option">
+            <input 
+              type="radio" 
+              id="calidad_no" 
+              name="calidadCurso" 
+              value="no"
+              [(ngModel)]="evaluationData.calidadCurso"
+            >
+            <label for="calidad_no" class="radio-label">No</label>
+          </div>
+        </div>
+        <div *ngIf="calidadCurso.invalid && calidadCurso.touched" class="error-message">
+          Por favor selecciona una opción
+        </div>
+      </div>
+
+      <!-- Pregunta sobre aprendizaje -->
+      <div class="pregunta-container blanco">
+        <h3 class="pregunta-titulo">¿Qué aprendiste en este curso?</h3>
+        <div class="textarea-group">
+          <textarea 
+            id="aprendizaje"
+            name="aprendizaje"
+            placeholder="Cuéntanos qué conocimientos o habilidades adquiriste..."
+            rows="5"
+            [(ngModel)]="evaluationData.aprendizaje"
+            required
+            #aprendizaje="ngModel"
+            class="form-textarea"
+          ></textarea>
+          <div *ngIf="aprendizaje.invalid && aprendizaje.touched" class="error-message">
+            Por favor compártenos qué aprendiste
+          </div>
+        </div>
+      </div>
+
+      <!-- Calificación con estrellas -->
+      <div class="pregunta-container verde">
+        <h3 class="pregunta-titulo">Califica este curso</h3>
+        <div class="rating-container">
+          <div class="stars-rating">
+            <button 
+              type="button"
+              *ngFor="let star of stars; let i = index"
+              class="star-btn"
+              [class.active]="i < evaluationData.calificacion"
+              [class.hover]="i < hoveredStar"
+              (click)="setRating(i + 1)"
+              (mouseenter)="onStarHover(i + 1)"
+              (mouseleave)="onStarLeave()"
+              [attr.aria-label]="'Calificar con ' + (i + 1) + ' estrella' + (i === 0 ? '' : 's')"
+            >
+              ★
+            </button>
+          </div>
+          <div class="rating-text" *ngIf="evaluationData.calificacion > 0">
+            {{ getRatingText() }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Opinión del curso -->
+      <div class="pregunta-container blanco">
+        <h3 class="pregunta-titulo">Deja tu opinión del curso</h3>
+        <div class="textarea-group">
+          <textarea 
+            id="opinion"
+            name="opinion"
+            placeholder="Comparte tu experiencia, sugerencias o comentarios sobre el curso..."
+            rows="6"
+            [(ngModel)]="evaluationData.opinion"
+            class="form-textarea"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button 
+          type="submit" 
+          class="btn-entregar"
+          [disabled]="evaluationForm.invalid || isSubmitting"
+        >
+          <span *ngIf="!isSubmitting">Entregar cuestionario</span>
+          <span *ngIf="isSubmitting">Enviando evaluación...</span>
+        </button>
+      </div>
+    </form>
+
+    <!-- Mensaje de éxito y botón de descarga -->
+    <div *ngIf="showSuccessMessage && isEvaluationSubmitted" class="success-message">
+      <h3>¡Gracias por tu evaluación!</h3>
+      <p>Tu opinión nos ayuda a mejorar continuamente nuestros cursos.</p>
+      
+      <div class="form-actions" style="margin-top: 20px;">
+        <button 
+          type="button" 
+          class="btn-descargar"
+          (click)="downloadCertificate()"
+        >
+          <i class="bi bi-download"></i>
+          Descargar Reconocimiento
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-section">
+      <div class="left">
+        <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" />
+      </div>
+      <br>
+      <p>Formando líderes a través del deporte.</p>
+    </div>

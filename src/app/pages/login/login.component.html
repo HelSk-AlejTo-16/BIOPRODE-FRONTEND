@@ -1,0 +1,67 @@
+<div class="login-container">
+
+    <div class="login-contenido">
+        <h1>¡Bienvenido de nuevo!</h1>
+
+        <form class="login-formulario" (ngSubmit)="onSubmit()" #loginForm="ngForm">
+            <!-- Campo Email -->
+            <div class="input-group">
+                <div class="input-with-icon">
+                    <i class="mail-icon">✉</i>
+                    <input type="email" id="correo" name="correo" placeholder="mail@example.com" [(ngModel)]="email"
+                        required email #emailInput="ngModel" [class.error]="emailInput.invalid && emailInput.touched">
+                </div>
+            </div>
+
+            <!-- Campo Password -->
+            <div class="input-group">
+                <div class="input-with-icon">
+                    <input [type]="showPassword ? 'text' : 'password'" id="contrasenia" name="contrasenia"
+                        placeholder="• • • • • • • •" [(ngModel)]="password" required minlength="8"
+                        #passwordInput="ngModel" [class.error]="passwordInput.invalid && passwordInput.touched">
+                    <button type="button" class="toggle-password" (click)="togglePasswordVisibility()">
+                        <i class="eye-icon">👁</i>
+                    </button>
+                </div>
+                <small class="password-hint">Minimo 8 caracteres</small>
+            </div>
+
+            <!-- Botón Submit -->
+            <button type="submit" class="btn-login" [disabled]="isLoading">
+                <span *ngIf="!isLoading">¡Iniciar sesión!</span>
+                <div *ngIf="isLoading" class="loading-container">
+                    <span class="loading-spinner"></span>
+                    <span class="loading-text">Iniciando...</span>
+                </div>
+            </button>
+        </form>
+
+        <div class="login-footer">
+            <a (click)="goToRegister()" class="link-registro">¿No tienes cuenta?</a>
+        </div>
+    </div>
+
+    <div class="imagen-presentacion">
+        <div class="image-placeholder">
+            <!-- Icono de montañas estilizado -->
+            <div class="mountains-icon">
+                <div class="sun"></div>
+                <div class="mountain-1"></div>
+                <div class="mountain-2"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Alertas -->
+<div class="alerts-container">
+    <div *ngIf="showWarningAlert" class="alert alert-warning">
+        <span>Hay algo mal con tu contraseña o usuario</span>
+        <button class="alert-close" (click)="closeWarningAlert()">×</button>
+    </div>
+
+    <div *ngIf="showSuccessAlert" class="alert alert-success">
+        <span>Bienvenido [Nombre de Usuario]</span>
+        <button class="alert-close" (click)="closeSuccessAlert()">×</button>
+    </div>
+</div>

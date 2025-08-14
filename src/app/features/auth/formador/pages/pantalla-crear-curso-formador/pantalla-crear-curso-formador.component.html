@@ -1,0 +1,301 @@
+<header class="header">
+    <div class="container">
+        <div class="left">
+            <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" />
+        </div>
+        <div class="texto-bienvenido">Bienvenido Usuario</div>
+        <div class="butonera-instructor">
+            <div class="button-instructor" (click)="goToForo()">
+                Ver Foros <button  class="btn_instructor"><i
+                        class="bi bi-plus-circle"></i></button>
+            </div>
+            <div class="button-instructor" (click)="goToStudents()" >
+                Ver Estudiantes <button class="btn_instructor"><i
+                        class="bi bi-person-arms-up"></i></button>
+            </div>
+            <div class="button-instructor" (click)="goToMainMenu()">
+                Menú principal <button  class="btn_instructor"><i
+                        class="bi bi-house-fill"></i></button>
+            </div>
+        </div>
+        <div class="button-profile">
+            Perfil<button (click)="goToProfile()" class="btn_profile"><i class="bi bi-people-fill"></i></button>
+        </div>
+    </div>
+</header>
+
+<div class="curso-container">
+    <div class="curso-title">
+        <h2>Crear Curso</h2>
+    </div>
+
+    <div class="curso-content">
+        <div class="curso-card">
+            <!-- Información básica del curso -->
+            <div class="curso-info-section">
+                <div class="curso-form-left">
+                    <!-- Título del curso -->
+                    <div class="form-group">
+                        <label for="titulo">Título del curso:</label>
+                        <input type="text" id="titulo" class="form-control" placeholder="Título del Curso" [(ngModel)]="curso.titulo">
+                    </div>
+
+                    <!-- Descripción del curso -->
+                    <div class="form-group">
+                        <label for="descripcion">Descripción del curso:</label>
+                        <input type="text" id="descripcion" class="form-control" placeholder="Descripción del curso" [(ngModel)]="curso.descripcion">
+                    </div>
+
+                    <!-- Categorías -->
+                    <div class="form-group">
+                        <label>Categorías del curso:</label>
+                        <div class="categorias-container">
+                            <span class="categoria-tag" [class.selected]="categoria.selected" 
+                                  *ngFor="let categoria of categorias" 
+                                  (click)="toggleCategoria(categoria)">
+                                {{categoria.nombre}}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Requisitos -->
+                    <div class="form-group">
+                        <label>Requisitos:</label>
+                        <div class="requisitos-container">
+                            <div class="requisito-item" *ngFor="let requisito of curso.requisitos; let i = index">
+                                <input type="text" class="form-control requisito-input" 
+                                       placeholder="Requisito" [(ngModel)]="requisito.texto">
+                                <button class="btn-remove-requisito" (click)="removeRequisito(i)">
+                                    <i class="bi bi-x-circle"></i>
+                                </button>
+                            </div>
+                            <button class="btn-add-requisito" (click)="addRequisito()">
+                                <i class="bi bi-plus-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Descripción detallada -->
+                    <div class="form-group">
+                        <label for="descripcionDetallada">Descripción detallada:</label>
+                        <textarea id="descripcionDetallada" class="form-control textarea-large" 
+                                  placeholder="Descripción detallada del curso" 
+                                  [(ngModel)]="curso.descripcionDetallada"></textarea>
+                    </div>
+                </div>
+
+                <div class="curso-form-right">
+                    <!-- Imagen del curso -->
+                    <div class="form-group">
+                        <label>Imagen del curso:</label>
+                        <div class="image-upload-container">
+                            <div class="image-placeholder" *ngIf="!curso.imagen">
+                                <i class="bi bi-image"></i>
+                                <p>Subir imagen</p>
+                            </div>
+                            <img [src]="curso.imagen" *ngIf="curso.imagen" class="course-image">
+                            <input type="file" (change)="onImageSelect($event)" accept="image/*" class="file-input">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Insignia -->
+            <div class="insignia-section">
+                <div class="insignia-left">
+                    <div class="form-group">
+                        <label for="descripcionInsignia">Descripción de la insignia:</label>
+                        <textarea id="descripcionInsignia" class="form-control textarea-medium" 
+                                  placeholder="Descripción de la insignia" 
+                                  [(ngModel)]="curso.insignia.descripcion"></textarea>
+                    </div>
+                </div>
+                <div class="insignia-right">
+                    <div class="form-group">
+                        <label>Imagen de la insignia:</label>
+                        <div class="image-upload-container small">
+                            <div class="image-placeholder" *ngIf="!curso.insignia.imagen">
+                                <i class="bi bi-award"></i>
+                                <p>Subir insignia</p>
+                            </div>
+                            <img [src]="curso.insignia.imagen" *ngIf="curso.insignia.imagen" class="insignia-image">
+                            <input type="file" (change)="onInsigniaSelect($event)" accept="image/*" class="file-input">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Examen Diagnóstico -->
+        <div class="examen-section">
+            <h3>Examen Diagnóstico</h3>
+            
+            <div class="pregunta-card" *ngFor="let pregunta of curso.examenDiagnostico; let i = index">
+                <div class="pregunta-header">
+                    <h4>Pregunta {{i + 1}}:</h4>
+                    <button class="btn-remove-pregunta" (click)="removePregunta(i)" *ngIf="curso.examenDiagnostico.length > 1">
+                        <i class="bi bi-x-circle"></i>
+                    </button>
+                </div>
+                
+                <div class="form-group">
+                    <input type="text" class="form-control" placeholder="Pregunta:" 
+                           [(ngModel)]="pregunta.texto">
+                </div>
+
+                <div class="form-group">
+                    <label>Respuestas:</label>
+                    <div class="respuestas-container">
+                        <div class="respuesta-item" *ngFor="let respuesta of pregunta.respuestas; let j = index">
+                            <input type="text" class="form-control respuesta-input" 
+                                   [placeholder]="'Respuesta ' + (j + 1)" 
+                                   [(ngModel)]="respuesta.texto">
+                            <div class="checkbox-container">
+                                <input type="checkbox" [id]="'correcta_' + i + '_' + j" 
+                                       [(ngModel)]="respuesta.correcta"
+                                       (change)="onRespuestaCorrectaChange(i, j)">
+                                <label [for]="'correcta_' + i + '_' + j">¿Cuál es la correcta?</label>
+                            </div>
+                            <button class="btn-remove-respuesta" (click)="removeRespuesta(i, j)" 
+                                    *ngIf="pregunta.respuestas.length > 2">
+                                <i class="bi bi-x-circle"></i>
+                            </button>
+                        </div>
+                        <button class="btn-add-respuesta" (click)="addRespuesta(i)">
+                            <i class="bi bi-plus-circle"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-add-pregunta" (click)="addPregunta()">
+                <i class="bi bi-plus-circle"></i> Agregar Pregunta
+            </button>
+        </div>
+
+        <!-- Contenido del Curso -->
+        <div class="contenido-section">
+            <h3>Contenido</h3>
+            
+            <div class="seccion-card" *ngFor="let seccion of curso.contenido; let i = index">
+                <div class="seccion-header">
+                    <h4>Sección {{i + 1}}:</h4>
+                    <button class="btn-remove-seccion" (click)="removeSeccion(i)" *ngIf="curso.contenido.length > 1">
+                        <i class="bi bi-x-circle"></i>
+                    </button>
+                </div>
+
+                <div class="seccion-content">
+                    <div class="form-group">
+                        <label>Título de la sección:</label>
+                        <input type="text" class="form-control" placeholder="Título de la sección" 
+                               [(ngModel)]="seccion.titulo">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Contenido:</label>
+                        <textarea class="form-control textarea-large" 
+                                  placeholder="Contenido de la sección" 
+                                  [(ngModel)]="seccion.contenido"></textarea>
+                    </div>
+
+                    <div class="media-section">
+                        <div class="media-left">
+                            <div class="form-group">
+                                <label>Imagen:</label>
+                                <div class="image-upload-container medium">
+                                    <div class="image-placeholder" *ngIf="!seccion.imagen">
+                                        <i class="bi bi-image"></i>
+                                        <p>Subir imagen</p>
+                                    </div>
+                                    <img [src]="seccion.imagen" *ngIf="seccion.imagen" class="seccion-image">
+                                    <input type="file" (change)="onSeccionImageSelect($event, i)" accept="image/*" class="file-input">
+                                </div>
+                                <button class="btn-add-seccion-link" *ngIf="i === curso.contenido.length - 1">
+                                    Añadir sección +
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="media-right">
+                            <div class="form-group">
+                                <label>Video:</label>
+                                <input type="url" class="form-control" placeholder="https://youtube.com/videoEducativo.com" 
+                                       [(ngModel)]="seccion.video">
+                                <div class="video-placeholder" *ngIf="!seccion.video">
+                                    <i class="bi bi-play-circle"></i>
+                                    <p>Vista previa del video</p>
+                                </div>
+                                <div class="video-preview" *ngIf="seccion.video">
+                                    <iframe [src]="getVideoEmbedUrl(seccion.video)" 
+                                            frameborder="0" allowfullscreen></iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-add-seccion" (click)="addSeccion()">
+                <i class="bi bi-plus-circle"></i> Agregar Sección
+            </button>
+        </div>
+
+        <!-- Botón final -->
+        <div class="curso-actions">
+            <button class="btn-siguiente" (click)="guardarCurso()">
+                Siguiente <i class="bi bi-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+ <div *ngIf="showSuccessAlert" class="alert alert-success">
+    <div class="alert-content">
+        <div class="alert-icon">
+            <i class="bi bi-check-circle-fill"></i>
+        </div>
+        <span>¡Primera parte del curso creada con éxito!</span>
+    </div>
+    <button class="alert-close" (click)="closeSuccessAlert()">×</button>
+</div>
+
+<footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <div class="left">
+                    <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" />
+                </div>
+                <br>
+                <p>Formando líderes a través del deporte.</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Enlaces</h4> 
+                <ul>
+                    <li><a href="/">Inicio</a></li>
+                    <li><a href="/quienes-somos">¿Quiénes somos?</a></li>
+                    <li><a href="/cursos">Contrato</a></li>
+                    <li><a href="/contacto">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Contacto</h4>
+                <p>Email: contactoabioprode.mx</p>
+                <p>Tel: +52 428 123 4567</p>
+                <p>Dolores Hidalgo, Guanajuato</p>
+            </div>
+
+            <div class="footer-section social">
+                <h4>Síguenos</h4>
+                <a href="#"><i class="bi bi-facebook"></i></a>
+                <a href="#"><i class="bi bi-instagram"></i></a>
+                <a href="#"><i class="bi bi-youtube"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            © 2025 Biorpode. Todos los derechos reservados.
+        </div>
+    </footer>

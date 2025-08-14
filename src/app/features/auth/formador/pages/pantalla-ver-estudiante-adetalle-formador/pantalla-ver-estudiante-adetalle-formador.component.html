@@ -1,0 +1,151 @@
+<header class="header">
+        <div class="container">
+            <div class="left">
+                <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" />
+            </div>
+            <nav class="nav">
+                <div class="topnav">
+                    <input type="text" placeholder="Buscar">
+                    <i class="bi bi-search search-icon"></i>
+                </div>
+            </nav>
+            <div class="texto-bienvenido">Bienvenido Usuario!</div>
+            <div class="button-profile">
+                <button class="btn_profile">
+                    <i class="bi bi-person-fill"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="profile-container">
+        <!-- Título Mi Perfil -->
+        <div class="profile-title">
+            <h2>Perfil</h2>
+        </div>
+
+        <!-- Contenedor principal del perfil -->
+        <div class="profile-content" id="userProfile">
+            <!-- Contenedor principal con perfil y cursos lado a lado -->
+            <div class="profile-main-container">
+                <!-- Card de información personal -->
+                <div class="profile-card">
+                    <!-- Avatar -->
+                    <div class="avatar-section">
+                        <div class="avatar-circle">
+                            <i class="bi bi-person-fill"></i>
+                        </div>
+                        <button class="edit-avatar-btn">
+                            <i class="bi bi-pencil-fill"></i>
+                        </button>
+                    </div>
+
+                    <!-- Formulario de datos -->
+                    <div class="profile-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nombre(s)</label>
+                                <input type="text" value="Juan Carlos" class="form-control" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Apellidos</label>
+                                <input type="text" value="García" class="form-control" readonly>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Apellido materno</label>
+                                <input type="text" value="López" class="form-control" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Teléfono</label>
+                                <div class="phone-input-group">
+                                    <select class="form-control country-code" disabled>
+                                        <option value="+52">+52</option>
+                                    </select>
+                                    <input type="tel" value="428 123 4567" class="form-control phone-number" readonly placeholder="Número de teléfono">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Día de nacimiento</label>
+                                <input type="text" value="15" class="form-control" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Mes</label>
+                                <input type="text" value="Marzo" class="form-control" readonly>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>En dónde vive</label>
+                                <input type="text" value="Guanajuato" class="form-control" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>&nbsp;</label>
+                                <input type="text" value="Dolores Hidalgo" class="form-control" readonly>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mis Cursos en sidebar -->
+                <div class="courses-sidebar">
+                    <h3>Cursos</h3>
+                    <br>
+                    <div class="courses-container">
+                        <p class="no-courses">No tienes cursos asignados actualmente.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading state -->
+        <div id="loadingState" class="loading-container" style="display: none;">
+            <p>Cargando perfil...</p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <div class="left">
+                    <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" />
+                </div>
+                <br>
+                <p>Formando líderes a través del deporte.</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Enlaces</h4>
+                <ul>
+                    <li><a href="/">Inicio</a></li>
+                    <li><a href="/quienes-somos">¿Quiénes somos?</a></li>
+                    <li><a href="/cursos">Contrato</a></li>
+                    <li><a href="/contacto">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Contacto</h4>
+                <p>Email: contactoabioprode.mx</p>
+                <p>Tel: +52 428 123 4567</p>
+                <p>Dolores Hidalgo, Guanajuato</p>
+            </div>
+
+            <div class="footer-section social">
+                <h4>Síguenos</h4>
+                <a href="#"><i class="bi bi-facebook"></i></a>
+                <a href="#"><i class="bi bi-instagram"></i></a>
+                <a href="#"><i class="bi bi-youtube"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            © 2025 Biorpode. Todos los derechos reservados.
+        </div>
+    </footer>

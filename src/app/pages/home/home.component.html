@@ -1,0 +1,236 @@
+<header class="header">
+    <div class="container">
+        <div class="left">
+            <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" />
+          
+            <span class="slogan">Eslogan</span>
+        </div>
+
+        <!--Navegación-->
+        <nav class="nav">
+            <a href="#quienes-somos">¿Quienes somos? </a>
+            <span class="divider">|</span>
+            <a href="#objetivos">Nuestros objetivos</a>
+            <span class="divider">|</span>
+            <a href="#vision">Visión</a>
+             <span class="divider">|</span>
+            <a href="#mision">Misión</a>
+        </nav>
+        <div class="buttons">
+            <button (click)= "goToLogin()" class="btn_login">Iniciar sesión</button>
+            <button (click)= "goToRegister()"  class="btn_join">¡Unete al cambio!</button>
+
+
+
+        </div>
+    </div>
+</header>
+
+
+<div class="inicio-container-verde">
+    <div class="home-card-verde">
+        <div class="image-box-verde">
+            <img src="https://cdn.pixabay.com/photo/2023/02/18/11/00/icon-7797704_960_720.png" alt="Usuario" />
+
+        </div>
+        <div class="text-box-verde">
+            <h2>¡Aprende con nosotros!</h2>
+            <br>
+            <p>En Bioprode estamos comprometidos en el desarrollo de la niñez y juventud guanajuatense. Lorem ipsum,
+                dolor sit amet consectetur adipisicing elit. Dolorum qui ducimus animi ratione labore repudiandae,
+                accusantium unde! Labore minus deserunt sed voluptatum non. Repudiandae pariatur laborum animi.
+                Necessitatibus, magni at.</p>
+        </div>
+    </div>
+</div>
+<div id= "quienes-somos" class="inicio-container-blanco">
+    <div class="home-card-blanco">
+
+        <div class="text-box-blanco">
+            <h2>¿Quienes somos?</h2>
+            <p>Somos una familia apasionada y comprometida con el fútbol desde sus raíces más profundas.
+                Nuestra misión es clara y poderosa: transformar la cultura del fútbol infantil y juvenil, formando no
+                solo deportistas, sino líderes conscientes, empáticos y visionarios.
+                Nos inspiran valores sólidos que vivimos y compartimos día a día:
+            </p>
+            <br>
+            <ul>
+                <li>La cultura del esfuerzo, porque sabemos que los grandes logros se construyen con dedicación y
+                    compromiso.</li>
+                <li>La mentalidad de crecimiento, convencidos de que siempre podemos aprender, mejorar y evolucionar.
+                </li>
+                <li>Una actitud emprendedora, que nos impulsa a buscar soluciones innovadoras y crear oportunidades
+                    nuevas.</li>
+            </ul>
+
+        </div>
+
+        <div class="image-box-verde">
+            <img src="https://pixabay.com/static/frontend/3623f49a093c354a.svg" alt="Usuario" />
+
+        </div>
+    </div>
+</div>
+<div id="objetivos" class="inicio-container-verde">
+    <div class="home-card-verde">
+        <div class="image-box-verde">
+            <img src="https://cdn.pixabay.com/photo/2018/10/25/13/37/basketball-3772439_960_720.jpg" alt="Usuario" />
+
+        </div>
+        <div class="text-box-verde">
+            <h2>¡Nuestros objetivos!</h2>
+            <br>
+            <p>Llevar a cabo una campaña que transforme la cultura deportiva de la sociedad a través del futbol infantil
+                “juego limpio: un reflejo de nuestra sociedad” con un enfoque educativo,
+                biológico, psicológico y social, tomando como principales protagonistas a los árbitros.</p>
+        </div>
+    </div>
+</div>
+
+<div id="vision" class="inicio-container-blanco">
+    <div class="home-card-blanco">
+
+        <div class="text-box-blanco">
+            <h2>Visión</h2>
+            <p>Ser un modelo regional de educación, investigación y promoción del deporte como
+                herramienta de transformación social. Formamos líderes apasionados que inspiran con valores,
+                impulsan vidas saludables y renuevan la cultura deportiva con compromiso, ciencia y acción
+                comunitaria.
+            </p>
+            <br>
+
+        </div>
+        <div class="image-box-verde">
+            <img src="https://cdn.pixabay.com/photo/2017/06/04/20/48/vision-2372177_960_720.jpg" alt="Usuario" />
+
+        </div>
+    </div>
+</div>
+<div id="mision" class="inicio-container-verde">
+    <div class="home-card-verde">
+        <div class="image-box-verde">
+            <img src="https://cdn.pixabay.com/photo/2018/07/28/14/31/soccer-3568171_960_720.jpg" alt="Usuario" />
+
+        </div>
+        <div class="text-box-verde">
+            <h2>Misión</h2>
+            <br>
+            <p>Educar, investigar y movilizar el poder transformador del deporte para construir una sociedad más
+                consciente, saludable y solidaria.
+                Para generar una nueva cultura deportiva que educa desde el juego y forma líderes con propósito, capaces
+                de transformar sus comunidades.</p>
+        </div>
+    </div>
+</div>
+
+<div class="inicio-container-blanco">
+    <div class="home-card-blanco">
+
+        <div class="text-box-blanco">
+            <h2>Nuestros Cursos:</h2>
+            
+        </div>
+    </div>
+</div>
+ <div class="carousel-container">
+    <div class="courses-grid">
+      <div 
+        *ngFor="let curso of cursosVisibles" 
+        class="course-card"
+      >
+        <div class="course-header">
+          <h3>{{ curso.titulo }}</h3>
+        </div>
+        
+        <div class="course-image">
+          <img [src]="curso.imagen" [alt]="curso.titulo" />
+        </div>
+        
+        <div class="course-content">
+          <p class="course-description">{{ curso.descripcion }}</p>
+          
+          <div class="course-meta">
+            <span class="course-level">{{ curso.nivel }}</span>
+            
+            <div class="course-rating">
+              <div class="stars">
+                <span 
+                  *ngFor="let star of getStarArray(curso.rating)"
+                  class="star"
+                  [ngClass]="{
+                    'full': star === 'full',
+                    'half': star === 'half',
+                    'empty': star === 'empty'
+                  }"
+                >
+                  ★
+                </span>
+              </div>
+              <span class="rating-number">({{ curso.rating }})</span>
+            </div>
+          </div>
+          
+          <button 
+            class="btn-entrar"
+            (click)="entrarCurso(curso.id)"
+          >
+            Entrar →
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Indicadores de navegación -->
+    <div class="carousel-indicators">
+      <button
+        *ngFor="let indicator of pageIndicators; let i = index"
+        class="indicator"
+        [class.active]="i === currentIndex"
+        (click)="goToPage(i)"
+      >
+      </button>
+    </div>
+  </div>
+
+<br>
+<br>
+
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-section">
+      <div class="left">
+            <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" />
+        </div>
+        <br>
+      <p>Formando líderes a través del deporte.</p>
+    </div>
+
+    <div class="footer-section">
+      <h4>Enlaces</h4>
+      <ul>
+        <li><a routerLink="/">Inicio</a></li>
+        <li><a routerLink="/quienes-somos">¿Quiénes somos?</a></li>
+        <li><a routerLink="/cursos">Contrato</a></li>
+        <li><a routerLink="/contacto">Contacto</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4>Contacto</h4>
+      <p>Email: contactoabioprode.mx</p>
+      <p>Tel: +52 428 123 4567</p>
+      <p>Dolores Hidalgo, Guanajuato</p>
+    </div>
+
+    <div class="footer-section social">
+      <h4>Síguenos</h4>
+      <a href="#"><i class="bi bi-facebook"></i></a>
+      <a href="#"><i class="bi bi-instagram"></i></a>
+      <a href="#"><i class="bi bi-youtube"></i></a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 Biorpode. Todos los derechos reservados.
+  </div>
+</footer>

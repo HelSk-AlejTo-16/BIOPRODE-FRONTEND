@@ -1,0 +1,134 @@
+<header class="header">
+  <div class="container">
+    <div class="left">
+      <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" alt="Logo Bioprode" />
+    </div>
+
+    <nav class="nav">
+      <div class="topnav">
+        <i class="bi bi-search"></i>
+        <input type="text" placeholder="Buscar estudiante" [(ngModel)]="searchTerm" (input)="onSearch()">
+      </div>
+    </nav>
+
+    <div class="texto-bienvenido">¡Bienvenido Usuario!</div>
+
+    <div class="button-profile" (click)="goBack()">
+      Regresar
+      <button class="btn_profile">
+        <i class="bi bi-arrow-left"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Main Content -->
+<div class="main-content">
+  <div class="page-header">
+    <h1>{{ nombreCurso }}</h1>
+    <h2>Usuarios en este curso</h2>
+  </div>
+
+  <!-- Students Container -->
+  <div class="students-container">
+    <div *ngFor="let usuario of usuariosFiltrados" class="student-card">
+      <div class="card-content">
+        <div class="student-info">
+          <div class="info-item">
+            <span class="label">Nombre:</span>
+            <span class="value">{{ usuario.nombre }}</span>
+          </div>
+          
+          <div class="info-item">
+            <span class="label">Apellidos:</span>
+            <span class="value">{{ usuario.apellidos }}</span>
+          </div>
+          
+          <div class="info-item">
+            <span class="label">Sexo:</span>
+            <span class="value">{{ usuario.sexo }}</span>
+          </div>
+          
+          <div class="info-item">
+            <span class="label">Rol:</span>
+            <span class="value">{{ usuario.rol }}</span>
+          </div>
+          
+          <div class="info-item">
+            <span class="label">Edad:</span>
+            <span class="value">{{ usuario.edad }}</span>
+          </div>
+        </div>
+        
+        <div class="student-image">
+          <span class="label">Imagen:</span>
+          <div class="image-placeholder">
+            <img *ngIf="usuario.imagen; else noImage" 
+                 [src]="usuario.imagen" 
+                 [alt]="usuario.nombre + ' ' + usuario.apellidos"
+                 class="student-img">
+            <ng-template #noImage>
+              <div class="no-image-icon">
+                <i class="bi bi-person" style="font-size: 32px;"></i>
+              </div>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+      
+      <div class="card-actions">
+        <button class="btn-evaluations" (click)="verRespuestasAutoevaluacion(usuario.id)">
+          Ver respuestas de la autoevaluación
+          <i class="bi bi-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mensaje cuando no hay usuarios -->
+    <div *ngIf="usuariosFiltrados.length === 0" class="no-students">
+      <div class="no-students-icon">
+        <i class="bi bi-people"></i>
+      </div>
+      <p>No se encontraron estudiantes en este curso.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-section">
+      <img src="https://i.postimg.cc/k4bVFj38/logo.png" class="logo" alt="Logo" />
+      <br><br>
+      <p>Formando líderes a través del deporte.</p>
+    </div>
+    
+    <div class="footer-section">
+      <h4>Enlaces</h4>
+      <ul>
+        <li><a routerLink="/">Inicio</a></li>
+        <li><a routerLink="/quienes-somos">¿Quiénes somos?</a></li>
+        <li><a routerLink="/cursos">Contrato</a></li>
+        <li><a routerLink="/contacto">Contacto</a></li>
+      </ul>
+    </div>
+    
+    <div class="footer-section">
+      <h4>Contacto</h4>
+      <p>Email: contactobioprode.mx</p>
+      <p>Tel: +52 428 123 4567</p>
+      <p>Dolores Hidalgo, Guanajuato</p>
+    </div>
+    
+    <div class="footer-section social">
+      <h4>Síguenos</h4>
+      <a href="#" target="_blank"><i class="bi bi-facebook"></i></a>
+      <a href="#" target="_blank"><i class="bi bi-instagram"></i></a>
+      <a href="#" target="_blank"><i class="bi bi-youtube"></i></a>
+    </div>
+  </div>
+  
+  <div class="footer-bottom">
+    © 2025 Bioprode. Todos los derechos reservados.
+  </div>
+</footer>
